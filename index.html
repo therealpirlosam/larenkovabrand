@@ -2,57 +2,51 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тихая петля | Handmade</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f5f0;color:#292821;font-family:Arial,sans-serif}
-header{height:80px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e1d8}
-.logo{font-size:22px;letter-spacing:3px;font-weight:600}
-nav{display:flex;gap:25px}
-nav a{color:#292821;text-decoration:none}
-button{border:0;cursor:pointer;background:#292821;color:white;padding:14px 22px;border-radius:4px;font-size:15px}
-.hero{padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.hero h1{font-size:60px;font-weight:400;line-height:1.08;margin:10px 0 25px}
-.hero p{font-size:18px;line-height:1.7;color:#756e64;max-width:440px}
-.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#8b7964}
-.hero-art{height:480px;border-radius:4px;background:linear-gradient(140deg,#d9c8b3,#b6a18b);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.hero-art:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ede2d4;top:50px;left:50%;transform:translateX(-50%)}
-.knit{position:relative;z-index:1;width:270px;height:330px;filter:drop-shadow(0 20px 20px #53402b22)}
-.knit svg{width:100%;height:100%}
-section{padding:55px 7%}
-.section-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-h2{font-size:34px;font-weight:400;margin:0}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product{background:white}
-.product-art{height:330px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.product-art svg{width:85%;height:85%}
-.art1{background:#e5d7c7}
-.art2{background:#deded2}
-.art3{background:#e7d4d0}
-.product-info{padding:20px}
-.product-info h3{font-size:20px;font-weight:400;margin:0 0 10px}
-.product-info p{color:#83796e;line-height:1.5}
-.price{font-size:18px;margin:18px 0}
-.product button{width:100%}
-.story{background:#eae3d9;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.story-art{height:320px;background:linear-gradient(135deg,#c8b39c,#e7d9c7);display:flex;align-items:center;justify-content:center;font-size:100px}
-.story p{line-height:1.8;color:#62584e}
-footer{padding:40px 7%;text-align:center;color:#80766b}
-#cartPanel{display:none;position:fixed;right:20px;bottom:85px;width:min(400px,calc(100% - 40px));max-height:80vh;overflow:auto;background:white;padding:25px;box-shadow:0 5px 35px #0002;z-index:20}
-#cartPanel input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd}
-.cartItem{padding:12px 0;border-bottom:1px solid #eee}
-.cartButton{position:fixed;right:22px;bottom:22px;z-index:21}
-@media(max-width:750px){
-nav{display:none}
-.hero{grid-template-columns:1fr;padding-top:40px}
-.hero h1{font-size:44px}
-.hero-art{height:350px}
-.products{grid-template-columns:1fr}
-.product-art{height:300px}
-.story{grid-template-columns:1fr}
-header{padding:0 5%}
-section{padding:40px 5%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f8f5f0;color:#39352f}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e8dfd3}
+.logo{font-size:25px;letter-spacing:3px;font-weight:600}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#39352f;text-decoration:none;font-size:14px}
+nav a:hover{opacity:.6}
+.hero{padding:80px 8%;background:#e8dfd3;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero-text{max-width:500px}
+.hero h1{font-size:48px;font-weight:400;line-height:1.15;margin-bottom:20px}
+.hero p{font-size:17px;line-height:1.7;color:#62584d}
+.btn{display:inline-block;margin-top:25px;padding:14px 26px;background:#514438;color:white;text-decoration:none;border:0;cursor:pointer}
+.hero-art{font-size:150px;min-width:220px;text-align:center}
+section{padding:65px 8%}
+h2{font-size:32px;font-weight:400;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.product{background:#fff;padding:20px}
+.product-art{height:230px;background:#e8dfd3;display:flex;align-items:center;justify-content:center;font-size:100px;margin-bottom:20px}
+.product h3{font-weight:500;margin-bottom:8px}
+.product p{color:#776c60;line-height:1.5;font-size:14px}
+.price{margin-top:15px;font-size:20px}
+.product button{width:100%;margin-top:18px;padding:12px;background:#514438;color:white;border:0;cursor:pointer}
+.about{background:#e8dfd3;line-height:1.8;max-width:100%}
+.about p{max-width:750px;font-size:17px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+.info-grid div{line-height:1.7}
+.info-grid h3{margin-bottom:12px}
+#cart{background:white}
+#cart-items{margin:15px 0;line-height:2}
+.cart-item{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cart-item button{border:0;background:none;color:#8b4c37;cursor:pointer}
+.total{font-size:22px;margin-top:20px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;background:white;font:inherit}
+footer{padding:30px 8%;background:#514438;color:#fff;text-align:center;line-height:1.8}
+footer a{color:white}
+@media(max-width:600px){
+.hero h1{font-size:36px}
+.hero-art{font-size:100px}
+header{gap:20px}
+nav{gap:14px}
+section{padding:45px 6%}
 }
 </style>
 </head>
@@ -62,151 +56,126 @@ section{padding:40px 5%}
 <div class="logo">ТИХАЯ ПЕТЛЯ</div>
 <nav>
 <a href="#catalog">Каталог</a>
-<a href="#story">О нас</a>
+<a href="#about">О бренде</a>
+<a href="#delivery">Доставка</a>
+<a href="#contacts">Контакты</a>
+<a href="#cart">Корзина</a>
 </nav>
-<button onclick="toggleCart()">Корзина <span id="count">0</span></button>
 </header>
 
 <div class="hero">
-<div>
-<div class="eyebrow">Handmade · Сделано с душой</div>
-<h1>Вещи, в которых живёт тепло</h1>
-<p>Вязаные изделия ручной работы. Нежные текстуры, уют и внимание к каждой детали.</p>
-<button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть изделия</button>
+<div class="hero-text">
+<h1>Тепло, созданное вручную</h1>
+<p>Вязаные изделия, в которых живут уют, забота и любовь к деталям.</p>
+<a class="btn" href="#catalog">Смотреть изделия</a>
 </div>
-
-<div class="hero-art">
-<div class="knit">
-<svg viewBox="0 0 300 350">
-<defs>
-<pattern id="yarn" width="12" height="12" patternUnits="userSpaceOnUse">
-<path d="M2 0 Q10 6 2 12 M8 0 Q0 6 8 12" fill="none" stroke="#b09a80" stroke-width="2"/>
-</pattern>
-</defs>
-<path d="M95 50 L125 30 L175 30 L205 50 L255 90 L225 135 L205 115 L205 300 L95 300 L95 115 L75 135 L45 90 Z" fill="#d2bba3"/>
-<path d="M95 50 L125 30 L175 30 L205 50 L255 90 L225 135 L205 115 L205 300 L95 300 L95 115 L75 135 L45 90 Z" fill="url(#yarn)"/>
-<path d="M125 30 Q150 70 175 30" fill="none" stroke="#b09a80" stroke-width="8"/>
-<path d="M95 115 L205 115 M95 290 L205 290" stroke="#b09a80" stroke-width="6"/>
-</svg>
-</div>
-</div>
+<div class="hero-art">🧶</div>
 </div>
 
 <section id="catalog">
-<div class="section-top">
-<h2>Наш каталог</h2>
-<div class="eyebrow">Коллекция ручной работы</div>
-</div>
-
+<h2>Наши изделия</h2>
 <div class="products">
-
 <div class="product">
-<div class="product-art art1">
-<svg viewBox="0 0 200 200">
-<path d="M50 65 Q100 35 150 65 L165 160 Q100 180 35 160 Z" fill="#c6a78b"/>
-<path d="M50 65 Q100 35 150 65 L165 160 Q100 180 35 160 Z" fill="none" stroke="#aa8b70" stroke-width="5" stroke-dasharray="4 5"/>
-<path d="M60 75 Q100 100 140 75 M50 95 Q100 120 150 95 M45 115 Q100 140 155 115 M40 135 Q100 160 160 135" stroke="#aa8b70" stroke-width="3" fill="none"/>
-</svg>
-</div>
-<div class="product-info">
+<div class="product-art">🧣</div>
 <h3>Мягкий аксессуар</h3>
-<p>Уютное изделие ручной работы</p>
-<div class="price">2 500 ₽</div>
-<button onclick="add('Мягкий аксессуар',2500)">Добавить в корзину</button>
+<p>Уютная вещь ручной работы.</p>
+<div class="price">2500 ₽</div>
+<button onclick="add('Мягкий аксессуар',2500)">В корзину</button>
 </div>
-</div>
-
 <div class="product">
-<div class="product-art art2">
-<svg viewBox="0 0 200 200">
-<path d="M50 100 Q35 45 100 35 Q165 45 150 100 L155 145 Q100 180 45 145 Z" fill="#9d9f88"/>
-<path d="M50 100 Q35 45 100 35 Q165 45 150 100 L155 145 Q100 180 45 145 Z" fill="none" stroke="#858873" stroke-width="5" stroke-dasharray="5 5"/>
-<path d="M55 90 Q100 115 145 90 M50 110 Q100 135 150 110 M48 130 Q100 155 152 130" fill="none" stroke="#858873" stroke-width="3"/>
-</svg>
-</div>
-<div class="product-info">
+<div class="product-art">🧶</div>
 <h3>Тёплая шапка</h3>
-<p>Мягкая пряжа и комфорт</p>
-<div class="price">1 800 ₽</div>
-<button onclick="add('Тёплая шапка',1800)">Добавить в корзину</button>
+<p>Мягкая пряжа и комфорт на каждый день.</p>
+<div class="price">1800 ₽</div>
+<button onclick="add('Тёплая шапка',1800)">В корзину</button>
 </div>
-</div>
-
 <div class="product">
-<div class="product-art art3">
-<svg viewBox="0 0 200 200">
-<path d="M65 35 Q100 25 135 35 L155 170 Q100 185 45 170 Z" fill="#c69e9a"/>
-<path d="M65 35 Q100 25 135 35 L155 170 Q100 185 45 170 Z" fill="none" stroke="#ad8580" stroke-width="5" stroke-dasharray="4 5"/>
-<path d="M60 60 Q100 85 140 60 M55 90 Q100 115 145 90 M50 120 Q100 145 150 120 M48 150 Q100 175 152 150" fill="none" stroke="#ad8580" stroke-width="3"/>
-</svg>
-</div>
-<div class="product-info">
+<div class="product-art">🧵</div>
 <h3>Нежный шарф</h3>
-<p>Тепло и комфорт в холодные дни</p>
-<div class="price">3 000 ₽</div>
-<button onclick="add('Нежный шарф',3000)">Добавить в корзину</button>
+<p>Создан вручную с вниманием к каждой петле.</p>
+<div class="price">3000 ₽</div>
+<button onclick="add('Нежный шарф',3000)">В корзину</button>
 </div>
-</div>
-
 </div>
 </section>
 
-<section class="story" id="story">
-<div class="story-art">🧶</div>
+<section id="about" class="about">
+<h2>О бренде</h2>
+<p>Каждое изделие создаётся вручную, с вниманием к материалам, деталям и комфорту. Мы верим, что вещи могут дарить тепло не только телу, но и настроению. Здесь пока размещена временная история бренда. Позже заменим её настоящим рассказом и фотографиями.</p>
+</section>
+
+<section id="delivery">
+<h2>Доставка и заказ</h2>
+<div class="info-grid">
 <div>
-<div class="eyebrow">Немного о нас</div>
-<h2>Каждая петля с любовью</h2>
-<p>Мы создаём вещи вручную, вкладывая в каждое изделие тепло, терпение и заботу. Здесь нет массового производства, только уютные вещи, созданные с душой.</p>
+<h3>Как заказать</h3>
+<p>Выберите изделия, добавьте их в корзину и заполните контактные данные. Мы уточним детали заказа.</p>
+</div>
+<div>
+<h3>Доставка</h3>
+<p>Способы и стоимость доставки согласовываются индивидуально. Подробности уточним при оформлении.</p>
+</div>
+<div>
+<h3>Оплата</h3>
+<p>Варианты оплаты согласовываются при подтверждении заказа.</p>
+</div>
 </div>
 </section>
 
-<footer>ТИХАЯ ПЕТЛЯ · Handmade</footer>
-
-<div id="cartPanel">
+<section id="cart">
 <h2>Корзина</h2>
-<div id="items"></div>
-<p id="total"></p>
-<input id="name" placeholder="Ваше имя">
-<input id="contact" placeholder="Телефон или Telegram">
-<button style="width:100%" onclick="order()">Оформить заказ</button>
-<button style="width:100%;margin-top:10px;background:#ddd;color:#222" onclick="toggleCart()">Закрыть</button>
+<div id="cart-items">Корзина пока пуста.</div>
+<div class="total" id="total">Итого: 0 ₽</div>
+<div style="max-width:450px;margin-top:25px">
+<input id="customer" placeholder="Ваше имя">
+<input id="contact" placeholder="Телефон или другой контакт">
+<textarea id="comment" placeholder="Комментарий к заказу"></textarea>
+<button class="btn" onclick="order()">Оформить заказ</button>
 </div>
+</section>
 
-<div class="cartButton">
-<button onclick="toggleCart()">🛒</button>
-</div>
+<section id="contacts">
+<h2>Контакты</h2>
+<p>Связаться с нами можно через Instagram или по контактам, которые мы добавим сюда.</p>
+</section>
+
+<footer>
+<p>ТИХАЯ ПЕТЛЯ</p>
+<p>Изделия ручной работы</p>
+<p>© 2026</p>
+</footer>
 
 <script>
 let cart=[];
-function add(n,p){
-let x=cart.find(a=>a.n===n);
-if(x)x.q++;else cart.push({n,p,q:1});
+function add(name,price){
+cart.push({name,price});
+render();
+}
+function removeItem(i){
+cart.splice(i,1);
 render();
 }
 function render(){
-document.getElementById('count').textContent=cart.reduce((a,x)=>a+x.q,0);
-document.getElementById('items').innerHTML=cart.length?cart.map((x,i)=>`<div class="cartItem">${x.n} · ${x.p.toLocaleString('ru-RU')} ₽ × ${x.q} <button onclick="removeItem(${i})">−</button></div>`).join(''):'Корзина пустая';
-document.getElementById('total').textContent='Итого: '+cart.reduce((a,x)=>a+x.p*x.q,0).toLocaleString('ru-RU')+' ₽';
+let el=document.getElementById('cart-items');
+let total=cart.reduce((s,x)=>s+x.price,0);
+if(!cart.length){
+el.innerHTML='Корзина пока пуста.';
+}else{
+el.innerHTML=cart.map((x,i)=>`<div class="cart-item">${x.name} · ${x.price} ₽ <button onclick="removeItem(${i})">Удалить</button></div>`).join('');
 }
-function removeItem(i){
-cart[i].q--;
-if(cart[i].q<=0)cart.splice(i,1);
-render();
-}
-function toggleCart(){
-let p=document.getElementById('cartPanel');
-p.style.display=p.style.display==='block'?'none':'block';
-render();
+document.getElementById('total').textContent='Итого: '+total+' ₽';
 }
 function order(){
-if(!cart.length)return alert('Корзина пустая');
-let n=document.getElementById('name').value.trim();
-let c=document.getElementById('contact').value.trim();
-if(!n||!c)return alert('Заполните имя и контакт');
-let s='Заказ с сайта\\nИмя: '+n+'\\nКонтакт: '+c+'\\n\\n'+cart.map(x=>x.n+' × '+x.q+' = '+x.p*x.q+' ₽').join('\\n')+'\\nИтого: '+cart.reduce((a,x)=>a+x.p*x.q,0)+' ₽';
-window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank');
+if(!cart.length){alert('Добавьте товары в корзину');return;}
+let name=document.getElementById('customer').value.trim();
+let contact=document.getElementById('contact').value.trim();
+let comment=document.getElementById('comment').value.trim();
+if(!name||!contact){alert('Укажите имя и контакт');return;}
+let items=cart.map(x=>x.name+' — '+x.price+' ₽').join('\n');
+let total=cart.reduce((s,x)=>s+x.price,0);
+let msg=`Заказ с сайта Тихая петля\n\n${items}\n\nИтого: ${total} ₽\n\nИмя: ${name}\nКонтакт: ${contact}\nКомментарий: ${comment}`;
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
-render();
 </script>
 </body>
 </html>
