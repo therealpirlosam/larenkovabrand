@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тихая петля | Handmade</title>
+<title>Larenkova Brand | Handmade Bags</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -96,7 +96,7 @@ color:white;
 <body id="top">
 
 <header>
-<div class="logo">ТИХАЯ ПЕТЛЯ</div>
+<div class="logo">LARENKOVA BRAND</div>
 <nav>
 <a href="#catalog">Каталог</a>
 <a href="#about">О бренде</a>
@@ -108,7 +108,7 @@ color:white;
 
 <div class="hero">
 <div class="hero-text">
-<h1>Тепло, созданное вручную</h1>
+<h1>Искусство быть особенной</h1>
 <p>Вязаные изделия, в которых живут уют, забота и любовь к деталям.</p>
 <a class="btn" href="#catalog">Смотреть изделия</a>
 </div>
@@ -195,7 +195,7 @@ color:white;
 </section>
 
 <footer>
-<p>ТИХАЯ ПЕТЛЯ</p>
+<p>LARENKOVA BRAND</p>
 <p>Изделия ручной работы</p>
 <p>© 2026</p>
 </footer>
@@ -228,7 +228,7 @@ let comment=document.getElementById('comment').value.trim();
 if(!name||!contact){alert('Укажите имя и контакт');return;}
 let items=cart.map(x=>x.name+' — '+x.price+' ₽').join('\n');
 let total=cart.reduce((s,x)=>s+x.price,0);
-let msg=`Заказ с сайта Тихая петля\n\n${items}\n\nИтого: ${total} ₽\n\nИмя: ${name}\nКонтакт: ${contact}\nКомментарий: ${comment}`;
+let msg=`Заказ с сайта LARENKOVA BRAND\n\n${items}\n\nИтого: ${total} ₽\n\nИмя: ${name}\nКонтакт: ${contact}\nКомментарий: ${comment}`;
 window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 window.addEventListener('scroll',function(){
