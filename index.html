@@ -235,7 +235,15 @@ window.addEventListener('scroll',function(){
  const b=document.getElementById('topButton');
  if(window.scrollY>300)b.classList.add('show');
  else b.classList.remove('show');
-});</script>
+});
+function filterProducts(category) {
+  document.querySelectorAll('.product').forEach(product => {
+    product.style.display =
+      category === 'all' || product.dataset.category === category
+        ? ''
+        : 'none';
+  });
+}</script>
 <a href="#top" id="topButton" class="top-button">↑</a>
 </body>
 </html>
