@@ -74,7 +74,7 @@ visibility:visible;
 }  
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
 <div class="logo">ТИХАЯ ПЕТЛЯ</div>
@@ -200,6 +200,11 @@ let total=cart.reduce((s,x)=>s+x.price,0);
 let msg=`Заказ с сайта Тихая петля\n\n${items}\n\nИтого: ${total} ₽\n\nИмя: ${name}\nКонтакт: ${contact}\nКомментарий: ${comment}`;
 window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
-</script>
+window.addEventListener('scroll',function(){
+ const b=document.getElementById('topButton');
+ if(window.scrollY>300)b.classList.add('show');
+ else b.classList.remove('show');
+});</script>
+<a href="#top" id="topButton" class="top-button">↑</a>
 </body>
 </html>
