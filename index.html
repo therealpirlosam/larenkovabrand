@@ -1,0 +1,61 @@
+</div>
+
+<footer>ТЁПЛЫЕ ВЕЩИ · Сделано с любовью</footer>
+
+<div id="cartPanel">
+<h2>Корзина</h2>
+<div id="cartItems"></div>
+<p id="cartTotal"></p>
+<input id="customerName" placeholder="Ваше имя">
+<input id="customerContact" placeholder="Телефон или Telegram">
+<button style="width:100%" onclick="sendOrder()">Оформить заказ</button>
+<button style="width:100%;margin-top:10px;background:#ddd;color:#222" onclick="toggleCart()">Закрыть</button>
+</div>
+
+<div class="cart">
+<button onclick="toggleCart()">🛒</button>
+</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+let item=cart.find(x=>x.name===name);
+if(item)item.qty++;
+else cart.push({name,price,qty:1});
+renderCart();
+}
+
+function renderCart(){
+document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+document.getElementById('cartItems').innerHTML=cart.length?
+cart.map((x,i)=>`<div class="cart-item">${x.name} · ${x.price.toLocaleString('ru-RU')} ₽ × ${x.qty} <button onclick="removeItem(${i})">−</button></div>`).join(''):
+'<p>Корзина пока пустая.</p>';
+document.getElementById('cartTotal').textContent='Итого: '+cart.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString('ru-RU')+' ₽';
+}
+
+function removeItem(i){
+cart[i].qty--;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function toggleCart(){
+let p=document.getElementById('cartPanel');
+p.style.display=p.style.display==='block'?'none':'block';
+renderCart();
+}
+
+function sendOrder(){
+if(!cart.length){alert('Корзина пустая!');return;}
+let name=document.getElementById('customerName').value.trim();
+let contact=document.getElementById('customerContact').value.trim();
+if(!name||!contact){alert('Заполните имя и контакт!');return;}
+let order='Заказ с сайта\\nИмя: '+name+'\\nКонтакт: '+contact+'\\n\\n'+cart.map(x=>x.name+' × '+x.qty+' = '+(x.price*x.qty)+' ₽').join('\\n')+'\\n\\nИтого: '+cart.reduce((s,x)=>s+x.price*x.qty,0)+' ₽';
+let url='https://wa.me/?text='+encodeURIComponent(order);
+window.open(url,'_blank');
+}
+renderCart();
+</script>
+</body>
+</html>
