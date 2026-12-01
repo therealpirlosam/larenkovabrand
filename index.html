@@ -215,7 +215,37 @@ transition:.2s;
 .catalog-filters button:hover{
 background:#514438;
 color:white;
-}</style>
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-photo {
+    position: relative;
+    max-width: 410px;
+    height: 480px;
+    padding: 12px;
+    background: #e8dcd5;
+    border-radius: 48% 48% 4px 4px;
+    box-shadow: 20px 20px 0 #e7d8d0;
+}
+
+.hero-photo img {
+    border-radius: 48% 48% 2px 2px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    .hero-photo {
+        height: 390px;
+        max-width: 100%;
+        box-shadow: 10px 10px 0 #e7d8d0;
+    }
+}}</style>
 </head>
 <body id="top">
 
