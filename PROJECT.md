@@ -202,3 +202,11 @@ HTML, CSS, JavaScript, GitHub Pages.
 GitHub: therealpirlosam/larenkovabrand
 
 Ты — третий президент компании Larenkova Brand. Продолжаем с этапа наполнения каталога.
+
+
+Проверка подключения GitHub — 02.12.2026
+
+* ChatGPT Codex Connector установлен для аккаунта therealpirlosam.
+* Репозиторий therealpirlosam/larenkovabrand доступен через установку.
+* Права чтения и записи (pull/push) подтверждены.
+* Проверка выполнена чтением и обновлением этого файла через GitHub.
