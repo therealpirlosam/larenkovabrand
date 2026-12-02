@@ -354,7 +354,8 @@ h2 {
     margin-top: 20px;
 }
 input,
-textarea {
+textarea,
+select {
     width: 100%;
     padding: 13px;
     margin: 8px 0;
@@ -1111,8 +1112,9 @@ footer a {
         <div>
             <h3>Доставка</h3>
             <p>
-                Способы и стоимость доставки согласовываются
-                индивидуально. Подробности уточним при оформлении.
+                По Калуге доставляем бесплатно. В другие города России
+                отправляем СДЭК или Почтой России. Способ и стоимость
+                согласуем с вами после оформления заказа.
             </p>
         </div>
         <div>
@@ -1129,9 +1131,22 @@ footer a {
     <div id="cart-items">Корзина пока пуста.</div>
     <div class="total" id="total">Итого: 0 ₽</div>
     <div style="max-width:450px;margin-top:25px">
-        <input id="customer" placeholder="Ваше имя">
-        <input id="contact" placeholder="Телефон или другой контакт">
+        <input id="customer" placeholder="Ваше имя" autocomplete="name" required>
+        <input id="contact" placeholder="Телефон или другой контакт" autocomplete="tel" required>
+        <input id="deliveryCity" placeholder="Город доставки" autocomplete="address-level2" required>
+        <select id="deliveryMethod" required>
+            <option value="">Выберите способ доставки</option>
+            <option value="Калуга — бесплатная доставка">Калуга — бесплатная доставка</option>
+            <option value="СДЭК — до пункта выдачи">СДЭК — до пункта выдачи</option>
+            <option value="СДЭК — курьером">СДЭК — курьером</option>
+            <option value="Почта России">Почта России</option>
+            <option value="Нужна помощь с выбором доставки">Не знаю, помогите выбрать</option>
+        </select>
+        <textarea id="deliveryAddress" placeholder="Адрес или пункт выдачи (если уже знаете)"></textarea>
         <textarea id="comment" placeholder="Комментарий к заказу"></textarea>
+        <p style="font:12px/1.5 Arial,sans-serif;color:#887a73;margin:8px 0 12px">
+            Стоимость доставки по России и окончательные детали мы согласуем с вами отдельно. По Калуге доставка бесплатная.
+        </p>
         <p style="font:12px/1.5 Arial,sans-serif;color:#887a73;margin:12px 0">
             Нажимая «Оформить заказ», вы соглашаетесь на обработку указанных данных для связи по вашему заказу.
         </p>
@@ -1263,11 +1278,14 @@ async function order() {
     const name = document.getElementById('customer').value.trim();
     const contact = document.getElementById('contact').value.trim();
     const comment = document.getElementById('comment').value.trim();
+    const deliveryCity = document.getElementById('deliveryCity').value.trim();
+    const deliveryMethod = document.getElementById('deliveryMethod').value;
+    const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
     const button = document.getElementById('order-button');
     const status = document.getElementById('order-status');
 
-    if (!name || !contact) {
-        alert('Укажите имя и контакт');
+    if (!name || !contact || !deliveryCity || !deliveryMethod) {
+        alert('Укажите имя, контакт, город и способ доставки');
         return;
     }
 
@@ -1284,6 +1302,12 @@ async function order() {
     formData.append('name', name);
     formData.append('contact', contact);
     formData.append('comment', comment || 'Не указан');
+    formData.append('delivery_city', deliveryCity);
+    formData.append('delivery_method', deliveryMethod);
+    formData.append('delivery_address_or_pickup_point', deliveryAddress || 'Не указан');
+    formData.append('delivery_note', deliveryCity.toLocaleLowerCase('ru-RU') === 'калуга'
+        ? 'Для Калуги заявлена бесплатная доставка; адрес и время согласовать с покупателем.'
+        : 'Стоимость и детали доставки согласовать с покупателем индивидуально.');
     formData.append('order', items);
     formData.append('total', total + ' ₽');
 
@@ -1308,6 +1332,9 @@ async function order() {
         render();
         document.getElementById('customer').value = '';
         document.getElementById('contact').value = '';
+        document.getElementById('deliveryCity').value = '';
+        document.getElementById('deliveryMethod').value = '';
+        document.getElementById('deliveryAddress').value = '';
         document.getElementById('comment').value = '';
         status.textContent = 'Спасибо! Заказ отправлен. Мы свяжемся с вами по указанному контакту.';
         status.style.color = '#47734f';
