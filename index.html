@@ -152,14 +152,49 @@ h2 {
     background: #fff;
     padding: 20px;
 }
-.product-art {
-    height: 230px;
-    background: #e8dfd3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 100px;
-    margin-bottom: 20px;
+.product-gallery {
+    position: relative;
+    height: 280px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    background: #f4eeea;
+}
+.product-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px !important;
+    height: 34px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(81,68,56,.78) !important;
+    color: #fff;
+    font-size: 25px !important;
+    line-height: 1;
+    cursor: pointer;
+}
+.gallery-btn:hover {
+    background: #765954 !important;
+}
+.gallery-prev { left: 10px; }
+.gallery-next { right: 10px; }
+.gallery-count {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.85);
+    color: #514438;
+    font: 11px Arial, sans-serif;
 }
 .product h3 {
     font-weight: 500;
@@ -388,33 +423,282 @@ footer a {
         <button type="button" onclick="filterProducts('accessories')">Аксессуары</button>
     </div>
     <div class="products">
-        <div class="product" data-category="accessories">
-            <div class="product-art">🧣</div>
-            <h3>Мягкий аксессуар</h3>
-            <p>Уютная вещь ручной работы.</p>
-            <div class="price">2500 ₽</div>
-            <button type="button" onclick="add('Мягкий аксессуар',2500)">
-                В корзину
-            </button>
-        </div>
-        <div class="product" data-category="accessories">
-            <div class="product-art">🧶</div>
-            <h3>Тёплая шапка</h3>
-            <p>Мягкая пряжа и комфорт на каждый день.</p>
-            <div class="price">1800 ₽</div>
-            <button type="button" onclick="add('Тёплая шапка',1800)">
-                В корзину
-            </button>
-        </div>
-        <div class="product" data-category="accessories">
-            <div class="product-art">🧵</div>
-            <h3>Нежный шарф</h3>
-            <p>Создан вручную с вниманием к каждой петле.</p>
-            <div class="price">3000 ₽</div>
-            <button type="button" onclick="add('Нежный шарф',3000)">
-                В корзину
-            </button>
-        </div>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-trend/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-trend/02.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-trend/01.jpg" alt="Багет, трендовое сочетание — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 2</span>
+            </div>
+            <h3>Багет, трендовое сочетание</h3>
+            <p>Компактная вязаная сумка в выразительном цветовом сочетании.</p>
+            <div class="price">2 500 ₽</div>
+            <button type="button" onclick="add('Багет, трендовое сочетание',2500)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-chocolate-mini/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-chocolate-mini/02.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/baget-chocolate-mini/01.jpg" alt="Багет, шоколадный Mini — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 2</span>
+            </div>
+            <h3>Багет, шоколадный Mini</h3>
+            <p>Миниатюрная сумка в шоколадном оттенке.</p>
+            <div class="price">2 500 ₽</div>
+            <button type="button" onclick="add('Багет, шоколадный Mini',2500)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/bri-winter/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/bri-winter/02.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/bri-winter/01.jpg" alt="Бри, зимний вариант — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 2</span>
+            </div>
+            <h3>Бри, зимний вариант</h3>
+            <p>Вязаная сумка с уютным зимним настроением.</p>
+            <div class="price">2 800 ₽</div>
+            <button type="button" onclick="add('Бри, зимний вариант',2800)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-olive/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-olive/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-olive/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-olive/01.jpg" alt="Люси, оливковая — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Люси, оливковая</h3>
+            <p>Модель Люси в спокойном оливковом оттенке.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Люси, оливковая',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-extra-yarn/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-extra-yarn/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-extra-yarn/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-extra-yarn/01.jpg" alt="Клэр, с добавочной нитью — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Клэр, с добавочной нитью</h3>
+            <p>Модель Клэр с выразительной фактурой вязки.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Клэр, с добавочной нитью',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-handles/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-handles/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-handles/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-handles/01.jpg" alt="Пельмешка с ручками — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Пельмешка с ручками</h3>
+            <p>Вязаная сумка Пельмешка с удобными ручками.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Пельмешка с ручками',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-cherry/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-cherry/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-cherry/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-cherry/01.jpg" alt="FLUFFY, вишнёвая — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>FLUFFY, вишнёвая</h3>
+            <p>Мягкая модель FLUFFY в вишнёвом оттенке.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('FLUFFY, вишнёвая',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ariel/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ariel/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ariel/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ariel/01.jpg" alt="Ариэль — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Ариэль</h3>
+            <p>Вязаная сумка Ариэль ручной работы.</p>
+            <div class="price">3 800 ₽</div>
+            <button type="button" onclick="add('Ариэль',3800)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ola/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ola/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ola/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/ola/01.jpg" alt="Ola — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Ola</h3>
+            <p>Модель Ola для повседневных образов.</p>
+            <div class="price">3 800 ₽</div>
+            <button type="button" onclick="add('Ola',3800)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-stockholm/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-stockholm/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-stockholm/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/lucy-stockholm/01.jpg" alt="Люси, Стокгольм — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Люси, Стокгольм</h3>
+            <p>Модель Люси в варианте Стокгольм.</p>
+            <div class="price">3 800 ₽</div>
+            <button type="button" onclick="add('Люси, Стокгольм',3800)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-mini-floral/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-mini-floral/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-mini-floral/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/clair-mini-floral/01.jpg" alt="Клэр Mini, цветочный ремешок — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Клэр Mini, цветочный ремешок</h3>
+            <p>Миниатюрная Клэр с цветочным ремешком.</p>
+            <div class="price">2 000 ₽</div>
+            <button type="button" onclick="add('Клэр Mini, цветочный ремешок',2000)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/nyusha/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/nyusha/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/nyusha/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/nyusha/01.jpg" alt="Нюша — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Нюша</h3>
+            <p>Вязаная сумка Нюша ручной работы.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Нюша',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/barrel-autumn/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/barrel-autumn/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/barrel-autumn/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/barrel-autumn/01.jpg" alt="Бочонок — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Бочонок</h3>
+            <p>Модель Бочонок в осеннем настроении.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Бочонок',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/heart-wine/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/heart-wine/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/heart-wine/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/heart-wine/01.jpg" alt="Сердце, винная — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Сердце, винная</h3>
+            <p>Сумка в форме сердца в винном оттенке.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('Сердце, винная',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-white/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-white/02.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/fluffy-white/01.jpg" alt="FLUFFY, белая — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 2</span>
+            </div>
+            <h3>FLUFFY, белая</h3>
+            <p>Мягкая модель FLUFFY в белом цвете.</p>
+            <div class="price">3 600 ₽</div>
+            <button type="button" onclick="add('FLUFFY, белая',3600)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-max/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-max/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-max/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/pelmeshka-max/01.jpg" alt="Пельмешка Max — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Пельмешка Max</h3>
+            <p>Вместительная версия модели Пельмешка.</p>
+            <div class="price">4 000 ₽</div>
+            <button type="button" onclick="add('Пельмешка Max',4000)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/basket/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/basket/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/basket/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/basket/01.jpg" alt="Корзинка — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Корзинка</h3>
+            <p>Вязаная сумка-корзинка ручной работы.</p>
+            <div class="price">3 800 ₽</div>
+            <button type="button" onclick="add('Корзинка',3800)">В корзину</button>
+        </article>
+        <article class="product" data-category="shoes">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/knit-ballet-flats/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/knit-ballet-flats/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/knit-ballet-flats/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/knit-ballet-flats/01.jpg" alt="Вязаные балетки — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Вязаные балетки</h3>
+            <p>Балетки ручной вязки.</p>
+            <div class="price">4 000 ₽</div>
+            <button type="button" onclick="add('Вязаные балетки',4000)">В корзину</button>
+        </article>
+        <article class="product" data-category="accessories">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-krendel/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-krendel/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-krendel/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-krendel/01.jpg" alt="Брелок Крендель — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Брелок Крендель</h3>
+            <p>Небольшой вязаный брелок Крендель.</p>
+            <div class="price">500 ₽</div>
+            <button type="button" onclick="add('Брелок Крендель',500)">В корзину</button>
+        </article>
+        <article class="product" data-category="accessories">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-malinka/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-malinka/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-malinka/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/keychain-malinka/01.jpg" alt="Брелок Малинка — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Брелок Малинка</h3>
+            <p>Вязаный брелок Малинка.</p>
+            <div class="price">500 ₽</div>
+            <button type="button" onclick="add('Брелок Малинка',500)">В корзину</button>
+        </article>
+        <article class="product" data-category="accessories">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/earbuds-case/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/earbuds-case/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/earbuds-case/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/earbuds-case/01.jpg" alt="Чехол для наушников — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Чехол для наушников</h3>
+            <p>Вязаный чехол для наушников.</p>
+            <div class="price">500 ₽</div>
+            <button type="button" onclick="add('Чехол для наушников',500)">В корзину</button>
+        </article>
+        <article class="product" data-category="bags">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/03.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/04.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/05.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/phone-bags/01.jpg" alt="Сумочка для телефона — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 5</span>
+            </div>
+            <h3>Сумочка для телефона</h3>
+            <p>Компактная сумочка для телефона.</p>
+            <div class="price">1 800 ₽</div>
+            <button type="button" onclick="add('Сумочка для телефона',1800)">В корзину</button>
+        </article>
+        <article class="product" data-category="accessories">
+            <div class="product-gallery" data-images="[&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/laptop-tablet-case/01.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/laptop-tablet-case/02.jpg&quot;,&quot;https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/laptop-tablet-case/03.jpg&quot;]" data-index="0">
+                <img src="https://raw.githubusercontent.com/therealpirlosam/larenkovabrand/main/images/laptop-tablet-case/01.jpg" alt="Чехол для ноутбука/планшета — Larenkova Brand" loading="lazy">
+                <button class="gallery-btn gallery-prev" type="button" onclick="changePhoto(this,-1)" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn gallery-next" type="button" onclick="changePhoto(this,1)" aria-label="Следующее фото">›</button>
+                <span class="gallery-count">1 / 3</span>
+            </div>
+            <h3>Чехол для ноутбука/планшета</h3>
+            <p>Вязаный чехол для ноутбука или планшета.</p>
+            <div class="price">2 600 ₽</div>
+            <button type="button" onclick="add('Чехол для ноутбука/планшета',2600)">В корзину</button>
+        </article>
     </div>
 </section>
 <!-- ABOUT -->
@@ -559,6 +843,17 @@ function filterProducts(category) {
                 ? ''
                 : 'none';
     });
+}
+function changePhoto(button, direction) {
+    const gallery = button.closest('.product-gallery');
+    const images = JSON.parse(gallery.dataset.images);
+    let index = Number(gallery.dataset.index || 0);
+    index = (index + direction + images.length) % images.length;
+    gallery.dataset.index = index;
+    const image = gallery.querySelector('img');
+    image.src = images[index];
+    const count = gallery.querySelector('.gallery-count');
+    count.textContent = (index + 1) + ' / ' + images.length;
 }
 /* SCROLL TO TOP */
 window.addEventListener('scroll', function() {
