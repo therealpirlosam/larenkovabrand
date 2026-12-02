@@ -402,6 +402,142 @@ footer a {
     opacity: 1;
     visibility: visible;
 }
+/* FLOATING CART DRAWER */
+.floating-cart-button {
+    position: fixed;
+    right: 25px;
+    bottom: 85px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 50%;
+    background: #514438;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    cursor: pointer;
+}
+.floating-cart-button svg { width: 23px; height: 23px; }
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 12px;
+    background: #b77c68;
+    color: #fff;
+    font: 12px/20px Arial, sans-serif;
+}
+.cart-count[hidden] { display: none; }
+.cart-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1998;
+    background: rgba(35,29,27,.42);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+.cart-drawer {
+    position: fixed;
+    z-index: 1999;
+    top: 0;
+    right: 0;
+    width: min(420px, 100%);
+    height: 100%;
+    padding: 26px;
+    background: #fbf8f5;
+    box-shadow: -8px 0 30px rgba(0,0,0,.16);
+    transform: translateX(105%);
+    transition: transform .3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.cart-drawer.is-open { transform: translateX(0); }
+.cart-drawer.is-open + .cart-drawer-backdrop { opacity: 1; visibility: visible; }
+.cart-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e7ddd6;
+}
+.cart-drawer-head h2 { margin: 0; font-size: 25px; }
+.cart-drawer-close {
+    border: 0;
+    background: none;
+    color: #514438;
+    font-size: 30px;
+    cursor: pointer;
+}
+.floating-cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 0;
+}
+.cart-item-visual {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee5df;
+}
+.cart-item-thumb {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #eee5df;
+}
+.cart-item-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    line-height: 1.35;
+}
+.cart-item-details strong { font-size: 13px; font-weight: 600; }
+.cart-item-details span { font-size: 14px; color: #80675d; }
+.cart-remove {
+    border: 0;
+    background: transparent;
+    color: #98796e;
+    font-size: 24px;
+    cursor: pointer;
+}
+.cart-drawer-foot {
+    padding-top: 16px;
+    border-top: 1px solid #e7ddd6;
+}
+.cart-drawer-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+.cart-checkout-button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 3px;
+    background: #514438;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+@media (max-width: 700px) {
+    .floating-cart-button { right: 18px; bottom: 82px; }
+    .top-button { right: 18px; bottom: 20px; }
+    .cart-drawer { width: 100%; padding: 22px 18px; }
+}
+
 /* MOBILE */
 @media (max-width: 700px) {
     header {
@@ -1047,36 +1183,72 @@ footer a {
 <!-- JAVASCRIPT -->
 <script>
 let cart = [];
-function add(name, price) {
-    cart.push({ name, price });
+function add(name, price, imageSrc) {
+    if (!imageSrc) {
+        const card = Array.from(document.querySelectorAll('.products .product'))
+            .find(product => product.querySelector('h3')?.textContent.trim() === name);
+        imageSrc = card?.querySelector('.product-gallery img')?.src || '';
+    }
+    cart.push({ name, price, image: imageSrc || '' });
     render();
 }
 function removeItem(index) {
     cart.splice(index, 1);
     render();
 }
-function render() {
-    const container = document.getElementById('cart-items');
-    const totalElement = document.getElementById('total');
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
+function buildCartItems(container) {
     container.replaceChildren();
     if (cart.length === 0) {
         container.textContent = 'Корзина пока пуста.';
-    } else {
-        cart.forEach((item, index) => {
-            const row = document.createElement('div');
-            row.className = 'cart-item';
-            const description = document.createElement('span');
-            description.textContent = `${item.name} · ${item.price} ₽`;
-            const removeButton = document.createElement('button');
-            removeButton.type = 'button';
-            removeButton.textContent = 'Удалить';
-            removeButton.addEventListener('click', () => removeItem(index));
-            row.append(description, removeButton);
-            container.appendChild(row);
-        });
+        return;
     }
-totalElement.textContent = 'Итого: ' + total + ' ₽';
+    cart.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'cart-item cart-item-visual';
+        if (item.image) {
+            const image = document.createElement('img');
+            image.className = 'cart-item-thumb';
+            image.src = item.image;
+            image.alt = item.name;
+            image.loading = 'lazy';
+            row.appendChild(image);
+        }
+        const details = document.createElement('div');
+        details.className = 'cart-item-details';
+        const title = document.createElement('strong');
+        title.textContent = item.name;
+        const price = document.createElement('span');
+        price.textContent = item.price.toLocaleString('ru-RU') + ' ₽';
+        details.append(title, price);
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'cart-remove';
+        removeButton.textContent = '×';
+        removeButton.setAttribute('aria-label', 'Удалить ' + item.name);
+        removeButton.addEventListener('click', () => removeItem(index));
+        row.append(details, removeButton);
+        container.appendChild(row);
+    });
+}
+function render() {
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    buildCartItems(document.getElementById('cart-items'));
+    buildCartItems(document.getElementById('floatingCartItems'));
+    document.getElementById('total').textContent = 'Итого: ' + total.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('floatingCartTotal').textContent = total.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('cartCount').textContent = cart.length;
+    document.getElementById('cartCount').hidden = cart.length === 0;
+}
+function toggleCart(open) {
+    const drawer = document.getElementById('cartDrawer');
+    const shouldOpen = typeof open === 'boolean' ? open : !drawer.classList.contains('is-open');
+    drawer.classList.toggle('is-open', shouldOpen);
+    drawer.setAttribute('aria-hidden', String(!shouldOpen));
+    document.body.style.overflow = shouldOpen ? 'hidden' : '';
+}
+function goToCheckout() {
+    toggleCart(false);
+    document.getElementById('cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function order() {
     if (!cart.length) {
@@ -1253,7 +1425,7 @@ function openProductModal(card) {
     document.getElementById('detailDescription').textContent = activeProductDescription;
     document.getElementById('detailPrice').textContent = activeProductPrice.toLocaleString('ru-RU') + ' ₽';
     document.getElementById('detailAddButton').onclick = () => {
-        add(activeProductName, activeProductPrice);
+        add(activeProductName, activeProductPrice, activeProductImages[activeProductIndex]);
         closeProductModal();
     };
     const modal = document.getElementById('productModal');
@@ -1347,5 +1519,24 @@ window.addEventListener('scroll', function() {
 });
 </script>
 <a href="#top" id="topButton" class="top-button" aria-label="Наверх">↑</a>
+<button type="button" id="floatingCartButton" class="floating-cart-button" aria-label="Открыть корзину" onclick="toggleCart(true)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/>
+        <circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+    </svg>
+    <span id="cartCount" class="cart-count" hidden>0</span>
+</button>
+<div id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Корзина" aria-hidden="true">
+    <div class="cart-drawer-head">
+        <h2>Корзина</h2>
+        <button type="button" class="cart-drawer-close" aria-label="Закрыть корзину" onclick="toggleCart(false)">×</button>
+    </div>
+    <div id="floatingCartItems" class="floating-cart-items">Корзина пока пуста.</div>
+    <div class="cart-drawer-foot">
+        <div class="cart-drawer-total"><span>Итого</span><strong id="floatingCartTotal">0 ₽</strong></div>
+        <button type="button" class="cart-checkout-button" onclick="goToCheckout()">Перейти к оформлению</button>
+    </div>
+</div>
+<div class="cart-drawer-backdrop" onclick="toggleCart(false)" aria-hidden="true"></div>
 </body>
 </html>
