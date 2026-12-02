@@ -367,6 +367,36 @@ textarea {
     min-height: 100px;
     resize: vertical;
 }
+/* ORDER CONFIRMATION */
+.order-status {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-left: 3px solid #9a796e;
+    background: #f7f1ed;
+    color: #51443f;
+    font: 14px/1.7 Arial, sans-serif;
+}
+.order-status[hidden] {
+    display: none;
+}
+.order-status.is-pending {
+    border-left-color: #9a796e;
+}
+.order-status.is-success {
+    border-left-color: #71866a;
+    background: #f1f5ee;
+}
+.order-status.is-error {
+    border-left-color: #a04438;
+    background: #fbf0ee;
+}
+.order-status strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+}
 /* FOOTER */
 footer {
     padding: 30px 8%;
@@ -1153,7 +1183,7 @@ footer a {
         <button class="btn" id="order-button" type="button" onclick="order()">
             Оформить заказ
         </button>
-        <p id="order-status" role="status" aria-live="polite" style="font:13px/1.5 Arial,sans-serif;margin-top:12px"></p>
+        <div id="order-status" class="order-status" role="status" aria-live="polite" hidden></div>
     </div>
 </section>
 <!-- CONTACTS -->
@@ -1313,8 +1343,9 @@ async function order() {
 
     button.disabled = true;
     button.textContent = 'Отправляем заказ…';
+    status.hidden = false;
+    status.className = 'order-status is-pending';
     status.textContent = 'Отправляем ваш заказ. Пожалуйста, подождите.';
-    status.style.color = '#80675d';
 
     try {
         const response = await fetch('https://api.web3forms.com/submit', {
@@ -1336,11 +1367,11 @@ async function order() {
         document.getElementById('deliveryMethod').value = '';
         document.getElementById('deliveryAddress').value = '';
         document.getElementById('comment').value = '';
-        status.textContent = 'Спасибо! Заказ отправлен. Мы свяжемся с вами по указанному контакту.';
-        status.style.color = '#47734f';
+        status.className = 'order-status is-success';
+        status.innerHTML = '<strong>Спасибо! Ваш заказ принят.</strong>Мы получили заявку и скоро свяжемся с вами по указанному контакту. Подтвердим состав заказа, способ оплаты и детали доставки.';
     } catch (error) {
+        status.className = 'order-status is-error';
         status.textContent = 'Не удалось отправить заказ. ' + (error.message || 'Проверьте интернет и попробуйте ещё раз.');
-        status.style.color = '#a04438';
     } finally {
         button.disabled = false;
         button.textContent = 'Оформить заказ';
