@@ -412,6 +412,187 @@ footer a {
         padding: 45px 6%;
     }
 }
+
+/* PRODUCT DETAILS AND PHOTO VIEWER */
+.product { cursor: pointer; transition: box-shadow .2s, transform .2s; }
+.product:hover { box-shadow: 0 10px 28px rgba(81,68,56,.09); }
+.product-modal,
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(35,29,27,.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+.product-modal.is-open,
+.photo-lightbox.is-open { display: flex; }
+.product-dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr);
+    width: min(100%, 980px);
+    max-height: min(90vh, 820px);
+    overflow: auto;
+    background: #fbf8f5;
+    box-shadow: 0 22px 70px rgba(0,0,0,.24);
+}
+.product-dialog-photo {
+    position: relative;
+    min-height: 420px;
+    background: #f0e9e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.product-dialog-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 680px;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+.product-dialog-info {
+    align-self: center;
+    padding: 48px 38px;
+}
+.product-dialog-info h2 {
+    margin: 0 0 16px;
+    font-weight: 500;
+    font-size: 30px;
+}
+.product-dialog-info p {
+    color: #776c60;
+    line-height: 1.7;
+}
+.product-dialog-price {
+    margin: 24px 0;
+    font-size: 25px;
+}
+.product-dialog-info button {
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    background: #765954;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+.product-dialog-info button:hover { background: #514438; }
+.modal-close,
+.viewer-close {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    color: #51443f;
+    font-size: 27px;
+    cursor: pointer;
+}
+.detail-arrow,
+.viewer-arrow {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(81,68,56,.78);
+    color: #fff;
+    font-size: 27px;
+    cursor: pointer;
+}
+.detail-prev { left: 14px; }
+.detail-next { right: 14px; }
+.detail-count {
+    position: absolute;
+    z-index: 4;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.88);
+    font: 12px Arial,sans-serif;
+}
+.photo-lightbox {
+    z-index: 2100;
+    padding: 56px 58px;
+    background: rgba(18,15,14,.96);
+    touch-action: pan-x pan-y pinch-zoom;
+}
+.viewer-image-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+}
+.viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform .18s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.viewer-zoom-controls {
+    position: absolute;
+    z-index: 5;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+.viewer-zoom-controls button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    color: #51443f;
+    font-size: 24px;
+    cursor: pointer;
+}
+.viewer-arrow { background: rgba(255,255,255,.18); }
+.viewer-prev { left: 12px; }
+.viewer-next { right: 12px; }
+@media (max-width: 700px) {
+    .product-modal { padding: 10px; }
+    .product-dialog {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: 94vh;
+    }
+    .product-dialog-photo { min-height: 0; height: 48vh; flex: 0 0 48vh; }
+    .product-dialog-photo img { max-height: 48vh; }
+    .product-dialog-info { padding: 24px 22px 28px; }
+    .product-dialog-info h2 { font-size: 24px; }
+    .product-dialog-price { margin: 16px 0; }
+    .photo-lightbox { padding: 58px 12px; }
+    .viewer-prev { left: 4px; }
+    .viewer-next { right: 4px; }
+}
+
 </style>
 </head>
 <body id="top">
@@ -797,6 +978,36 @@ footer a {
     <p>Изделия ручной работы</p>
     <p>© 2026</p>
 </footer>
+<!-- PRODUCT DETAILS -->
+<div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button class="modal-close" type="button" aria-label="Закрыть" onclick="closeProductModal()">×</button>
+        <div class="product-dialog-photo">
+            <img id="detailImage" src="" alt="">
+            <button class="detail-arrow detail-prev" type="button" aria-label="Предыдущее фото" onclick="changeDetailPhoto(-1)">‹</button>
+            <button class="detail-arrow detail-next" type="button" aria-label="Следующее фото" onclick="changeDetailPhoto(1)">›</button>
+            <span class="detail-count" id="detailCount"></span>
+        </div>
+        <div class="product-dialog-info">
+            <h2 id="detailTitle"></h2>
+            <p id="detailDescription"></p>
+            <div class="product-dialog-price" id="detailPrice"></div>
+            <button type="button" id="detailAddButton">Добавить в корзину</button>
+        </div>
+    </div>
+</div>
+<!-- FULLSCREEN PHOTO VIEWER -->
+<div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+    <button class="viewer-close" type="button" aria-label="Закрыть" onclick="closePhotoViewer()">×</button>
+    <button class="viewer-arrow viewer-prev" type="button" aria-label="Предыдущее фото" onclick="changeViewerPhoto(-1)">‹</button>
+    <div class="viewer-image-wrap"><img class="viewer-image" id="viewerImage" src="" alt=""></div>
+    <button class="viewer-arrow viewer-next" type="button" aria-label="Следующее фото" onclick="changeViewerPhoto(1)">›</button>
+    <div class="viewer-zoom-controls">
+        <button type="button" aria-label="Уменьшить" onclick="zoomViewer(-0.5)">−</button>
+        <button type="button" aria-label="Сбросить масштаб" onclick="resetViewerZoom()">1:1</button>
+        <button type="button" aria-label="Увеличить" onclick="zoomViewer(0.5)">+</button>
+    </div>
+</div>
 <!-- JAVASCRIPT -->
 <script>
 let cart = [];
@@ -942,6 +1153,116 @@ function changePhoto(button, direction) {
     preload.src = images[nextIndex];
     if (preload.complete && preload.naturalWidth > 0) startSlide();
 }
+
+/* PRODUCT DETAILS AND FULLSCREEN PHOTO VIEWER */
+let activeProductImages = [];
+let activeProductIndex = 0;
+let activeProductName = '';
+let activeProductPrice = 0;
+let activeProductDescription = '';
+let viewerScale = 1;
+
+document.querySelector('.products').addEventListener('click', event => {
+    if (event.target.closest('button, a')) return;
+    const card = event.target.closest('.product');
+    if (card) openProductModal(card);
+});
+
+function openProductModal(card) {
+    const gallery = card.querySelector('.product-gallery');
+    activeProductImages = JSON.parse(gallery.dataset.images);
+    activeProductIndex = Number(gallery.dataset.index || 0);
+    activeProductName = card.querySelector('h3').textContent.trim();
+    activeProductDescription = card.querySelector('p').textContent.trim();
+    activeProductPrice = Number(card.querySelector('.price').textContent.replace(/[^0-9]/g, ''));
+    updateDetailPhoto();
+    document.getElementById('detailTitle').textContent = activeProductName;
+    document.getElementById('detailDescription').textContent = activeProductDescription;
+    document.getElementById('detailPrice').textContent = activeProductPrice.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('detailAddButton').onclick = () => {
+        add(activeProductName, activeProductPrice);
+        closeProductModal();
+    };
+    const modal = document.getElementById('productModal');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+function updateDetailPhoto() {
+    const image = document.getElementById('detailImage');
+    image.src = activeProductImages[activeProductIndex];
+    image.alt = activeProductName;
+    document.getElementById('detailCount').textContent =
+        (activeProductIndex + 1) + ' / ' + activeProductImages.length;
+    const arrows = document.querySelectorAll('.detail-arrow');
+    arrows.forEach(button => button.style.display = activeProductImages.length > 1 ? '' : 'none');
+}
+function changeDetailPhoto(direction) {
+    activeProductIndex = (activeProductIndex + direction + activeProductImages.length) % activeProductImages.length;
+    updateDetailPhoto();
+}
+function closeProductModal() {
+    const modal = document.getElementById('productModal');
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!document.getElementById('photoLightbox').classList.contains('is-open')) {
+        document.body.style.overflow = '';
+    }
+}
+document.getElementById('productModal').addEventListener('click', event => {
+    if (event.target.id === 'productModal') closeProductModal();
+});
+document.getElementById('detailImage').addEventListener('click', openPhotoViewer);
+
+function openPhotoViewer() {
+    updateViewerPhoto();
+    const viewer = document.getElementById('photoLightbox');
+    viewer.classList.add('is-open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+function updateViewerPhoto() {
+    const image = document.getElementById('viewerImage');
+    image.src = activeProductImages[activeProductIndex];
+    image.alt = activeProductName;
+    resetViewerZoom();
+}
+function changeViewerPhoto(direction) {
+    changeDetailPhoto(direction);
+    updateViewerPhoto();
+}
+function closePhotoViewer() {
+    const viewer = document.getElementById('photoLightbox');
+    viewer.classList.remove('is-open');
+    viewer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = document.getElementById('productModal').classList.contains('is-open') ? 'hidden' : '';
+}
+function zoomViewer(amount) {
+    viewerScale = Math.min(4, Math.max(1, viewerScale + amount));
+    document.getElementById('viewerImage').style.transform = 'scale(' + viewerScale + ')';
+}
+function resetViewerZoom() {
+    viewerScale = 1;
+    const image = document.getElementById('viewerImage');
+    if (image) image.style.transform = 'scale(1)';
+}
+document.getElementById('photoLightbox').addEventListener('click', event => {
+    if (event.target.id === 'photoLightbox' || event.target.classList.contains('viewer-image-wrap')) closePhotoViewer();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        if (document.getElementById('photoLightbox').classList.contains('is-open')) closePhotoViewer();
+        else if (document.getElementById('productModal').classList.contains('is-open')) closeProductModal();
+    }
+    if (document.getElementById('photoLightbox').classList.contains('is-open')) {
+        if (event.key === 'ArrowRight') changeViewerPhoto(1);
+        if (event.key === 'ArrowLeft') changeViewerPhoto(-1);
+    } else if (document.getElementById('productModal').classList.contains('is-open')) {
+        if (event.key === 'ArrowRight') changeDetailPhoto(1);
+        if (event.key === 'ArrowLeft') changeDetailPhoto(-1);
+    }
+});
+
 /* SCROLL TO TOP */
 window.addEventListener('scroll', function() {
     const button = document.getElementById('topButton');
