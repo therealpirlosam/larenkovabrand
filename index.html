@@ -164,6 +164,32 @@ h2 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    position: relative;
+    transition: transform 420ms cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+.product-gallery img.gallery-entering {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateX(100%);
+}
+.product-gallery img.gallery-entering.from-left {
+    transform: translateX(-100%);
+}
+.product-gallery img.gallery-entering.is-visible {
+    transform: translateX(0);
+}
+.product-gallery img.gallery-leaving.to-left {
+    transform: translateX(-100%);
+}
+.product-gallery img.gallery-leaving.to-right {
+    transform: translateX(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+    .product-gallery img {
+        transition-duration: 1ms;
+    }
 }
 .gallery-btn {
     position: absolute;
@@ -846,14 +872,39 @@ function filterProducts(category) {
 }
 function changePhoto(button, direction) {
     const gallery = button.closest('.product-gallery');
+    if (gallery.dataset.animating === 'true') return;
+
     const images = JSON.parse(gallery.dataset.images);
     let index = Number(gallery.dataset.index || 0);
-    index = (index + direction + images.length) % images.length;
-    gallery.dataset.index = index;
-    const image = gallery.querySelector('img');
-    image.src = images[index];
-    const count = gallery.querySelector('.gallery-count');
-    count.textContent = (index + 1) + ' / ' + images.length;
+    const nextIndex = (index + direction + images.length) % images.length;
+    const currentImage = gallery.querySelector('img:not(.gallery-entering)');
+    const nextImage = new Image();
+
+    gallery.dataset.animating = 'true';
+    nextImage.src = images[nextIndex];
+    nextImage.alt = currentImage.alt;
+    nextImage.className = 'gallery-entering' + (direction < 0 ? ' from-left' : '');
+    gallery.appendChild(nextImage);
+
+    currentImage.classList.add('gallery-leaving');
+    currentImage.classList.add(direction > 0 ? 'to-left' : 'to-right');
+
+    const finish = () => {
+        currentImage.remove();
+        nextImage.className = '';
+        gallery.dataset.index = nextIndex;
+        gallery.dataset.animating = 'false';
+        const count = gallery.querySelector('.gallery-count');
+        count.textContent = (nextIndex + 1) + ' / ' + images.length;
+    };
+
+    nextImage.addEventListener('transitionend', event => {
+        if (event.propertyName === 'transform') finish();
+    }, { once: true });
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => nextImage.classList.add('is-visible'));
+    });
 }
 /* SCROLL TO TOP */
 window.addEventListener('scroll', function() {
