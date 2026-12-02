@@ -159,35 +159,24 @@ h2 {
     overflow: hidden;
     background: #f4eeea;
 }
-.product-gallery img {
-    display: block;
-    width: 100%;
+.product-gallery .gallery-track {
+    display: flex;
+    width: 200%;
     height: 100%;
-    object-fit: cover;
-    position: relative;
-    transition: transform 420ms cubic-bezier(.22,.61,.36,1);
+    transform: translate3d(0, 0, 0);
+    transition: transform 480ms cubic-bezier(.22,.61,.36,1);
     will-change: transform;
 }
-.product-gallery img.gallery-entering {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    transform: translateX(100%);
-}
-.product-gallery img.gallery-entering.from-left {
-    transform: translateX(-100%);
-}
-.product-gallery img.gallery-entering.is-visible {
-    transform: translateX(0);
-}
-.product-gallery img.gallery-leaving.to-left {
-    transform: translateX(-100%);
-}
-.product-gallery img.gallery-leaving.to-right {
-    transform: translateX(100%);
+.product-gallery .gallery-track img {
+    display: block;
+    flex: 0 0 50%;
+    width: 50%;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
 }
 @media (prefers-reduced-motion: reduce) {
-    .product-gallery img {
+    .product-gallery .gallery-track {
         transition-duration: 1ms;
     }
 }
@@ -875,36 +864,78 @@ function changePhoto(button, direction) {
     if (gallery.dataset.animating === 'true') return;
 
     const images = JSON.parse(gallery.dataset.images);
-    let index = Number(gallery.dataset.index || 0);
-    const nextIndex = (index + direction + images.length) % images.length;
-    const currentImage = gallery.querySelector('img:not(.gallery-entering)');
+    const currentIndex = Number(gallery.dataset.index || 0);
+    const nextIndex = (currentIndex + direction + images.length) % images.length;
+    let track = gallery.querySelector('.gallery-track');
+    let currentImage = track
+        ? track.querySelector('img')
+        : gallery.querySelector('img');
+
     const nextImage = new Image();
+    nextImage.alt = currentImage.alt;
+    nextImage.draggable = false;
+    nextImage.src = images[nextIndex];
 
     gallery.dataset.animating = 'true';
-    nextImage.src = images[nextIndex];
-    nextImage.alt = currentImage.alt;
-    nextImage.className = 'gallery-entering' + (direction < 0 ? ' from-left' : '');
-    gallery.appendChild(nextImage);
 
-    currentImage.classList.add('gallery-leaving');
-    currentImage.classList.add(direction > 0 ? 'to-left' : 'to-right');
+    const startSlide = () => {
+        if (!track) {
+            track = document.createElement('div');
+            track.className = 'gallery-track';
+            gallery.insertBefore(track, currentImage);
+            track.appendChild(currentImage);
+        }
 
-    const finish = () => {
-        currentImage.remove();
-        nextImage.className = '';
-        gallery.dataset.index = nextIndex;
-        gallery.dataset.animating = 'false';
-        const count = gallery.querySelector('.gallery-count');
-        count.textContent = (nextIndex + 1) + ' / ' + images.length;
+        track.style.transition = 'none';
+
+        if (direction > 0) {
+            track.appendChild(nextImage);
+            track.style.transform = 'translate3d(0, 0, 0)';
+        } else {
+            track.insertBefore(nextImage, currentImage);
+            track.style.transform = 'translate3d(-50%, 0, 0)';
+        }
+
+        track.offsetWidth;
+
+        const finish = () => {
+            if (direction > 0) {
+                currentImage.remove();
+            } else {
+                currentImage.remove();
+            }
+            track.style.transition = 'none';
+            track.style.transform = 'translate3d(0, 0, 0)';
+            gallery.dataset.index = nextIndex;
+            gallery.dataset.animating = 'false';
+
+            const count = gallery.querySelector('.gallery-count');
+            count.textContent = (nextIndex + 1) + ' / ' + images.length;
+
+            track.offsetWidth;
+            track.style.transition = '';
+        };
+
+        track.addEventListener('transitionend', event => {
+            if (event.target === track && event.propertyName === 'transform') {
+                finish();
+            }
+        }, { once: true });
+
+        requestAnimationFrame(() => {
+            track.style.transition = '';
+            track.style.transform = direction > 0
+                ? 'translate3d(-50%, 0, 0)'
+                : 'translate3d(0, 0, 0)';
+        });
     };
 
-    nextImage.addEventListener('transitionend', event => {
-        if (event.propertyName === 'transform') finish();
-    }, { once: true });
-
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => nextImage.classList.add('is-visible'));
-    });
+    nextImage.onload = startSlide;
+    nextImage.onerror = () => {
+        gallery.dataset.animating = 'false';
+        alert('Не удалось загрузить фотографию. Попробуйте ещё раз.');
+    };
+    if (nextImage.complete && nextImage.naturalWidth > 0) startSlide();
 }
 /* SCROLL TO TOP */
 window.addEventListener('scroll', function() {
