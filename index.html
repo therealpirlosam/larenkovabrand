@@ -1132,9 +1132,13 @@ footer a {
         <input id="customer" placeholder="Ваше имя">
         <input id="contact" placeholder="Телефон или другой контакт">
         <textarea id="comment" placeholder="Комментарий к заказу"></textarea>
-        <button class="btn" type="button" onclick="order()">
+        <p style="font:12px/1.5 Arial,sans-serif;color:#887a73;margin:12px 0">
+            Нажимая «Оформить заказ», вы соглашаетесь на обработку указанных данных для связи по вашему заказу.
+        </p>
+        <button class="btn" id="order-button" type="button" onclick="order()">
             Оформить заказ
         </button>
+        <p id="order-status" role="status" aria-live="polite" style="font:13px/1.5 Arial,sans-serif;margin-top:12px"></p>
     </div>
 </section>
 <!-- CONTACTS -->
@@ -1250,40 +1254,69 @@ function goToCheckout() {
     toggleCart(false);
     document.getElementById('cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-function order() {
+async function order() {
     if (!cart.length) {
         alert('Добавьте товары в корзину');
         return;
     }
+
     const name = document.getElementById('customer').value.trim();
     const contact = document.getElementById('contact').value.trim();
     const comment = document.getElementById('comment').value.trim();
+    const button = document.getElementById('order-button');
+    const status = document.getElementById('order-status');
+
     if (!name || !contact) {
         alert('Укажите имя и контакт');
         return;
     }
+
+    if (button.disabled) return;
+
     const items = cart
         .map(item => item.name + ' — ' + item.price + ' ₽')
         .join('\n');
     const total = cart.reduce((sum, item) => sum + item.price, 0);
-    const message =
-        `Заказ с сайта LARENKOVA BRAND\n\n` +
-        `${items}\n\n` +
-        `Итого: ${total} ₽\n\n` +
-        `Имя: ${name}\n` +
-        `Контакт: ${contact}\n` +
-        `Комментарий: ${comment}`;
-    const whatsappUrl =
-        'https://wa.me/?text=' + encodeURIComponent(message);
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
-    if (whatsappWindow) {
+
+    const formData = new FormData();
+    formData.append('access_key', 'b341e80c-75cf-45f2-8df5-5e54fcb0717f');
+    formData.append('subject', 'Новый заказ Larenkova Brand');
+    formData.append('name', name);
+    formData.append('contact', contact);
+    formData.append('comment', comment || 'Не указан');
+    formData.append('order', items);
+    formData.append('total', total + ' ₽');
+
+    button.disabled = true;
+    button.textContent = 'Отправляем заказ…';
+    status.textContent = 'Отправляем ваш заказ. Пожалуйста, подождите.';
+    status.style.color = '#80675d';
+
+    try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+        });
+        const result = await response.json();
+
+        if (!response.ok || result.success !== true) {
+            throw new Error(result.message || result.body?.message || 'Не удалось отправить заказ.');
+        }
+
         cart = [];
         render();
         document.getElementById('customer').value = '';
         document.getElementById('contact').value = '';
         document.getElementById('comment').value = '';
-    } else {
-        alert('Браузер заблокировал открытие WhatsApp. Разрешите всплывающие окна и попробуйте снова.');
+        status.textContent = 'Спасибо! Заказ отправлен. Мы свяжемся с вами по указанному контакту.';
+        status.style.color = '#47734f';
+    } catch (error) {
+        status.textContent = 'Не удалось отправить заказ. ' + (error.message || 'Проверьте интернет и попробуйте ещё раз.');
+        status.style.color = '#a04438';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Оформить заказ';
     }
 }
 /* PRODUCT FILTERS AND MOBILE PAGINATION */
