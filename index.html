@@ -275,6 +275,37 @@ h2 {
     background: #514438;
     color: white;
 }
+/* MOBILE CATALOG PAGINATION */
+.catalog-pagination {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+.catalog-pagination[hidden] { display: none !important; }
+.catalog-pagination button {
+    padding: 11px 16px;
+    border: 1px solid #514438;
+    border-radius: 24px;
+    background: #514438;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+.catalog-pagination button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+.catalog-pagination span {
+    color: #51443f;
+    font: 13px Arial, sans-serif;
+    white-space: nowrap;
+}
+@media (max-width: 700px) {
+    .catalog-pagination:not([hidden]) { display: flex; }
+}
+
 /* ABOUT */
 .about {
     background: #e8dfd3;
@@ -913,6 +944,11 @@ footer a {
             <button type="button" onclick="add('Чехол для ноутбука/планшета',2600)">В корзину</button>
         </article>
     </div>
+    <div class="catalog-pagination" id="catalogPagination" hidden>
+        <button type="button" id="catalogPrev" onclick="changeCatalogPage(-1)" aria-label="Предыдущая страница">← Назад</button>
+        <span id="catalogPageStatus" aria-live="polite">Страница 1 из 4</span>
+        <button type="button" id="catalogNext" onclick="changeCatalogPage(1)" aria-label="Следующая страница">Дальше →</button>
+    </div>
 </section>
 <!-- ABOUT -->
 <section id="about" class="about">
@@ -1078,15 +1114,52 @@ function order() {
         alert('Браузер заблокировал открытие WhatsApp. Разрешите всплывающие окна и попробуйте снова.');
     }
 }
-/* PRODUCT FILTERS */
+/* PRODUCT FILTERS AND MOBILE PAGINATION */
+let activeProductCategory = 'all';
+let activeCatalogPage = 1;
+const mobileCatalogPageSize = 6;
+
 function filterProducts(category) {
-    document.querySelectorAll('.product').forEach(product => {
-        product.style.display =
-            category === 'all' || product.dataset.category === category
-                ? ''
-                : 'none';
-    });
+    activeProductCategory = category;
+    activeCatalogPage = 1;
+    renderCatalogPage();
 }
+
+function renderCatalogPage() {
+    const products = Array.from(document.querySelectorAll('.products .product'));
+    const isMobile = window.matchMedia('(max-width: 700px)').matches;
+    const filteredProducts = products.filter(product =>
+        activeProductCategory === 'all' ||
+        product.dataset.category === activeProductCategory
+    );
+    const pageSize = isMobile ? mobileCatalogPageSize : filteredProducts.length || 1;
+    const pageCount = Math.max(1, Math.ceil(filteredProducts.length / pageSize));
+    activeCatalogPage = Math.min(activeCatalogPage, pageCount);
+    const firstIndex = (activeCatalogPage - 1) * pageSize;
+    const visibleProducts = new Set(filteredProducts.slice(firstIndex, firstIndex + pageSize));
+
+    products.forEach(product => {
+        product.style.display = visibleProducts.has(product) ? '' : 'none';
+    });
+
+    const pagination = document.getElementById('catalogPagination');
+    if (!pagination) return;
+    pagination.hidden = !isMobile || pageCount <= 1;
+    if (pagination.hidden) return;
+
+    document.getElementById('catalogPageStatus').textContent =
+        'Страница ' + activeCatalogPage + ' из ' + pageCount;
+    document.getElementById('catalogPrev').disabled = activeCatalogPage === 1;
+    document.getElementById('catalogNext').disabled = activeCatalogPage === pageCount;
+}
+
+function changeCatalogPage(direction) {
+    activeCatalogPage += direction;
+    renderCatalogPage();
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+window.addEventListener('resize', renderCatalogPage);
 function changePhoto(button, direction) {
     const gallery = button.closest('.product-gallery');
     if (gallery.dataset.animating === 'true') return;
