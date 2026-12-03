@@ -156,6 +156,14 @@ h2 {
     margin-bottom: 30px;
 }
 /* CATALOG */
+.catalog-note {
+    max-width: 720px;
+    margin: -8px 0 24px;
+    color: #806f65;
+    font-size: 15px;
+    line-height: 1.65;
+}
+body.theme-dark .catalog-note { color: #c4b2a7; }
 .products {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -985,6 +993,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
 <!-- CATALOG -->
 <section id="catalog">
     <h2>Наши изделия</h2>
+    <p class="catalog-note">Каждое изделие создаётся вручную. Размеры и дополнительные детали конкретной модели с удовольствием подскажем по запросу.</p>
     <div class="catalog-filters">
         <button type="button" onclick="filterProducts('all')">Все</button>
         <button type="button" onclick="filterProducts('bags')">Сумки</button>
@@ -1000,7 +1009,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 2</span>
             </div>
             <h3>Багет, трендовое сочетание</h3>
-            <p>Компактная вязаная сумка в выразительном цветовом сочетании.</p>
+            <p>Лаконичный силуэт багета и выразительное сочетание оттенков делают эту модель заметным акцентом образа.</p>
             <div class="price">2 500 ₽</div>
             <button type="button" onclick="add('Багет, трендовое сочетание',2500)">В корзину</button>
         </article>
@@ -1012,7 +1021,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 2</span>
             </div>
             <h3>Багет, шоколадный Mini</h3>
-            <p>Миниатюрная сумка в шоколадном оттенке.</p>
+            <p>Миниатюрная версия багета в глубоком шоколадном оттенке — сдержанный акцент для повседневных образов.</p>
             <div class="price">2 500 ₽</div>
             <button type="button" onclick="add('Багет, шоколадный Mini',2500)">В корзину</button>
         </article>
@@ -1024,7 +1033,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 2</span>
             </div>
             <h3>Бри, зимний вариант</h3>
-            <p>Вязаная сумка с уютным зимним настроением.</p>
+            <p>Модель «Бри» с уютным зимним настроением — для образов, в которых хочется тепла и мягкости.</p>
             <div class="price">2 800 ₽</div>
             <button type="button" onclick="add('Бри, зимний вариант',2800)">В корзину</button>
         </article>
@@ -1036,7 +1045,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Люси, оливковая</h3>
-            <p>Модель Люси в спокойном оливковом оттенке.</p>
+            <p>«Люси» в спокойном оливковом оттенке: природный цвет, который легко вписывается в повседневный гардероб.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Люси, оливковая',3600)">В корзину</button>
         </article>
@@ -1048,7 +1057,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Клэр, с добавочной нитью</h3>
-            <p>Модель Клэр с выразительной фактурой вязки.</p>
+            <p>«Клэр» с добавочной нитью — вариант с выразительной фактурой, которая становится главным акцентом модели.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Клэр, с добавочной нитью',3600)">В корзину</button>
         </article>
@@ -1060,7 +1069,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Пельмешка с ручками</h3>
-            <p>Вязаная сумка Пельмешка с удобными ручками.</p>
+            <p>«Пельмешка» с ручками — узнаваемая модель с характерным названием и акцентом на деталях ручной работы.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Пельмешка с ручками',3600)">В корзину</button>
         </article>
@@ -1072,7 +1081,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>FLUFFY, вишнёвая</h3>
-            <p>Мягкая модель FLUFFY в вишнёвом оттенке.</p>
+            <p>FLUFFY в насыщенном вишнёвом оттенке — выразительный цветовой акцент, который не затеряется в образе.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('FLUFFY, вишнёвая',3600)">В корзину</button>
         </article>
@@ -1084,7 +1093,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Ариэль</h3>
-            <p>Вязаная сумка Ариэль ручной работы.</p>
+            <p>«Ариэль» — авторская вязаная сумка ручной работы, созданная как самостоятельная деталь вашего образа.</p>
             <div class="price">3 800 ₽</div>
             <button type="button" onclick="add('Ариэль',3800)">В корзину</button>
         </article>
@@ -1096,7 +1105,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Ola</h3>
-            <p>Модель Ola для повседневных образов.</p>
+            <p>Ola — авторская вязаная модель для тех, кто любит добавлять в повседневный образ индивидуальные детали.</p>
             <div class="price">3 800 ₽</div>
             <button type="button" onclick="add('Ola',3800)">В корзину</button>
         </article>
@@ -1108,7 +1117,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Люси, Стокгольм</h3>
-            <p>Модель Люси в варианте Стокгольм.</p>
+            <p>«Люси. Стокгольм» — особенное настроение знакомой модели в отдельном авторском исполнении.</p>
             <div class="price">3 800 ₽</div>
             <button type="button" onclick="add('Люси, Стокгольм',3800)">В корзину</button>
         </article>
@@ -1120,7 +1129,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Клэр Mini, цветочный ремешок</h3>
-            <p>Миниатюрная Клэр с цветочным ремешком.</p>
+            <p>«Клэр Mini» — миниатюрная версия модели с цветочным ремешком, который добавляет образу лёгкий декоративный акцент.</p>
             <div class="price">2 000 ₽</div>
             <button type="button" onclick="add('Клэр Mini, цветочный ремешок',2000)">В корзину</button>
         </article>
@@ -1132,7 +1141,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Нюша</h3>
-            <p>Вязаная сумка Нюша ручной работы.</p>
+            <p>«Нюша» — авторская вязаная сумка, в которой главное внимание уделено индивидуальности ручной работы.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Нюша',3600)">В корзину</button>
         </article>
@@ -1144,7 +1153,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Бочонок</h3>
-            <p>Модель Бочонок в осеннем настроении.</p>
+            <p>«Бочонок» — модель с осенним настроением, которая добавит образу уютный и выразительный акцент.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Бочонок',3600)">В корзину</button>
         </article>
@@ -1156,7 +1165,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Сердце, винная</h3>
-            <p>Сумка в форме сердца в винном оттенке.</p>
+            <p>Сумка в форме сердца в глубоком винном оттенке — романтичная деталь с заметным характером.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('Сердце, винная',3600)">В корзину</button>
         </article>
@@ -1168,7 +1177,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 2</span>
             </div>
             <h3>FLUFFY, белая</h3>
-            <p>Мягкая модель FLUFFY в белом цвете.</p>
+            <p>Белая FLUFFY — светлая версия модели, которая смотрится нежно и легко сочетается с разными оттенками.</p>
             <div class="price">3 600 ₽</div>
             <button type="button" onclick="add('FLUFFY, белая',3600)">В корзину</button>
         </article>
@@ -1180,7 +1189,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Пельмешка Max</h3>
-            <p>Вместительная версия модели Пельмешка.</p>
+            <p>«Пельмешка Max» — увеличенная версия знакомой модели для тех, кому нравится её форма и хочется вариант покрупнее.</p>
             <div class="price">4 000 ₽</div>
             <button type="button" onclick="add('Пельмешка Max',4000)">В корзину</button>
         </article>
@@ -1192,7 +1201,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Корзинка</h3>
-            <p>Вязаная сумка-корзинка ручной работы.</p>
+            <p>Сумка-корзинка ручной работы — фактурная альтернатива привычным моделям на каждый день.</p>
             <div class="price">3 800 ₽</div>
             <button type="button" onclick="add('Корзинка',3800)">В корзину</button>
         </article>
@@ -1204,7 +1213,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Вязаные балетки</h3>
-            <p>Балетки ручной вязки.</p>
+            <p>Вязаные балетки — необычная интерпретация классической формы с акцентом на ручную работу.</p>
             <div class="price">4 000 ₽</div>
             <button type="button" onclick="add('Вязаные балетки',4000)">В корзину</button>
         </article>
@@ -1216,7 +1225,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Брелок Крендель</h3>
-            <p>Небольшой вязаный брелок Крендель.</p>
+            <p>Брелок «Крендель» — маленькая вязаная деталь, которая добавит индивидуальности ключам или сумке.</p>
             <div class="price">500 ₽</div>
             <button type="button" onclick="add('Брелок Крендель',500)">В корзину</button>
         </article>
@@ -1228,7 +1237,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Брелок Малинка</h3>
-            <p>Вязаный брелок Малинка.</p>
+            <p>Брелок «Малинка» — яркий маленький аксессуар и приятная деталь для ключей или любимой сумки.</p>
             <div class="price">500 ₽</div>
             <button type="button" onclick="add('Брелок Малинка',500)">В корзину</button>
         </article>
@@ -1240,7 +1249,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Чехол для наушников</h3>
-            <p>Вязаный чехол для наушников.</p>
+            <p>Вязаный чехол для наушников — компактный аксессуар, который помогает держать любимую вещь в отдельном месте.</p>
             <div class="price">500 ₽</div>
             <button type="button" onclick="add('Чехол для наушников',500)">В корзину</button>
         </article>
@@ -1252,7 +1261,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 5</span>
             </div>
             <h3>Сумочка для телефона</h3>
-            <p>Компактная сумочка для телефона.</p>
+            <p>Сумочка для телефона — небольшой самостоятельный аксессуар, когда хочется держать самое нужное под рукой.</p>
             <div class="price">1 800 ₽</div>
             <button type="button" onclick="add('Сумочка для телефона',1800)">В корзину</button>
         </article>
@@ -1264,7 +1273,7 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
                 <span class="gallery-count">1 / 3</span>
             </div>
             <h3>Чехол для ноутбука/планшета</h3>
-            <p>Вязаный чехол для ноутбука или планшета.</p>
+            <p>Вязаный чехол для ноутбука или планшета — практичный аксессуар с мягкой фактурой ручной работы.</p>
             <div class="price">2 600 ₽</div>
             <button type="button" onclick="add('Чехол для ноутбука/планшета',2600)">В корзину</button>
         </article>
