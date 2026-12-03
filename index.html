@@ -1207,6 +1207,51 @@ body.theme-dark .checkout-field textarea:focus { border-color: #b58b78; }
     #cart .total strong { font-size: 22px; }
 }
 
+
+/* COMPACT CHECKOUT REFINEMENT */
+#cart.checkout-section { padding: 64px 7% 74px; }
+.checkout-heading { margin-bottom: 27px; }
+.checkout-heading h2 { font-size: clamp(31px, 3.5vw, 40px); margin-bottom: 9px; }
+.checkout-heading > p:last-child { font-size: 13px; line-height: 1.6; }
+.checkout-layout { max-width: 1040px; gap: 18px; }
+.checkout-summary, .checkout-form-card { padding: 25px; }
+.checkout-card-heading { gap: 12px; padding-bottom: 17px; }
+.checkout-step { width: 34px; height: 34px; flex-basis: 34px; font-size: 11px; }
+.checkout-card-heading h3 { font-size: 17px; }
+.checkout-card-heading p { font-size: 11px; }
+#cart-items { margin-top: 8px; font-size: 13px; }
+#cart-items .cart-item { padding: 11px 0; }
+#cart-items .cart-item-thumb { width: 62px; height: 62px; }
+#cart-items .cart-item-details strong { font-size: 13px; }
+#cart .total { margin-top: 15px; padding-top: 15px; }
+#cart .total strong { font-size: 22px; }
+.checkout-delivery-note { gap: 9px; margin-top: 18px; padding: 13px; }
+.checkout-delivery-note p { font-size: 11px; line-height: 1.55; }
+.checkout-fields { gap: 12px; padding-top: 17px; }
+.checkout-field { gap: 6px; font-size: 11px; }
+.checkout-field input, .checkout-field select, .checkout-field textarea {
+    padding: 11px 12px;
+    font-size: 12px;
+}
+.checkout-field input, .checkout-field select { min-height: 42px; }
+.checkout-field textarea { min-height: 62px; }
+.checkout-consent { margin: 15px 0 11px; }
+.checkout-submit { min-height: 48px; font-size: 13px; }
+.checkout-footnote { margin-top: 10px; }
+@media (max-width: 820px) {
+    #cart.checkout-section { padding: 54px 6% 64px; }
+    .checkout-layout { max-width: 580px; gap: 16px; }
+}
+@media (max-width: 520px) {
+    #cart.checkout-section { padding: 42px 16px 52px; }
+    .checkout-heading { margin-bottom: 21px; }
+    .checkout-heading h2 { font-size: 32px; }
+    .checkout-summary, .checkout-form-card { padding: 19px 16px; }
+    .checkout-fields { gap: 11px; }
+    .checkout-field input, .checkout-field select { min-height: 44px; }
+    #cart-items .cart-item-thumb { width: 56px; height: 56px; flex-basis: 56px; }
+    #cart .total strong { font-size: 21px; }
+}
 </style>
 </head>
 <body id="top">
