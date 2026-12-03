@@ -1253,54 +1253,56 @@ body.theme-dark .checkout-field textarea:focus { border-color: #b58b78; }
     #cart .total strong { font-size: 21px; }
 }
 
-/* REFINED HANDWRITTEN SIGNATURE */
+/* CALIGRAPHIC BRAND SIGNATURE */
 .checkout-sidebar { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .checkout-help-card {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 116px;
-    padding: 16px 18px;
+    min-height: 112px;
+    padding: 14px 12px;
     background: transparent;
 }
 .checkout-handwritten-note {
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 7px;
     max-width: 100%;
     color: #987568;
     text-align: center;
-    transform: rotate(-3deg);
+    transform: rotate(-2deg);
 }
 .checkout-handwritten-note span {
-    font-family: "URW Chancery L", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
-    font-size: clamp(25px, 2.5vw, 34px);
-    font-style: italic;
+    font-family: "Marck Script", cursive;
+    font-size: clamp(29px, 2.8vw, 37px);
     font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -.5px;
+    line-height: 1.18;
+    letter-spacing: .1px;
 }
 .checkout-handwritten-note i {
     display: block;
-    width: 72%;
+    width: 68%;
     height: 1px;
     background: currentColor;
-    opacity: .55;
-    transform: rotate(-1.5deg);
+    opacity: .48;
+    transform: rotate(-1deg);
 }
 body.theme-dark .checkout-handwritten-note { color: #d7ad98; }
 @media (max-width: 820px) {
     .checkout-sidebar { gap: 14px; }
-    .checkout-help-card { min-height: 96px; padding: 10px 12px; }
-    .checkout-handwritten-note span { font-size: clamp(25px, 4vw, 31px); }
+    .checkout-help-card { min-height: 94px; padding: 10px 8px; }
+    .checkout-handwritten-note span { font-size: clamp(28px, 4vw, 34px); }
 }
 @media (max-width: 520px) {
-    .checkout-help-card { min-height: 88px; padding: 8px; }
-    .checkout-handwritten-note { gap: 9px; }
-    .checkout-handwritten-note span { font-size: 25px; }
+    .checkout-help-card { min-height: 86px; padding: 8px; }
+    .checkout-handwritten-note { gap: 6px; }
+    .checkout-handwritten-note span { font-size: 29px; }
 }
 </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
 </head>
 <body id="top">
 <header>
