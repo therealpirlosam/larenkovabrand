@@ -859,6 +859,92 @@ footer a {
     .viewer-next { right: 4px; }
 }
 
+
+/* THEME SWITCHER */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 10px 15px;
+    border: 1px solid #d9c9bf;
+    border-radius: 30px;
+    background: transparent;
+    color: #51443f;
+    font: 12px Arial, sans-serif;
+    cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+.theme-toggle:hover { transform: translateY(-1px); background: #f0e8e2; }
+.theme-toggle-icon { font-size: 17px; line-height: 1; }
+.theme-dark {
+    background: #211c1a;
+    color: #eee5de;
+}
+body, header, .hero, .product, .about, #cart, .cart-drawer, .product-dialog,
+.product-dialog-photo, input, textarea, select, .theme-toggle {
+    transition: background-color .28s ease, color .28s ease, border-color .28s ease;
+}
+body.theme-dark { background: #211c1a; color: #eee5de; color-scheme: dark; }
+body.theme-dark header { background: #211c1a; border-bottom-color: #40342f; }
+body.theme-dark nav a { color: #e8dcd3; }
+body.theme-dark .theme-toggle { border-color: #80685d; color: #f0e4dc; }
+body.theme-dark .theme-toggle:hover { background: #3a2e29; }
+body.theme-dark .hero { background: #302622; }
+body.theme-dark .hero-label { color: #c49a86; }
+body.theme-dark .hero h1 { color: #f1e5dc; }
+body.theme-dark .hero-description { color: #c9b8ad; }
+body.theme-dark .hero-note { color: #b19d91; }
+body.theme-dark .hero-photo { background: #493830; box-shadow: 20px 20px 0 #493830; }
+body.theme-dark .product { background: #302825; color: #eee5de; }
+body.theme-dark .product-gallery { background: #40332e; }
+body.theme-dark .product p { color: #c4b2a7; }
+body.theme-dark .product button,
+body.theme-dark .catalog-pagination button { background: #9a7061; color: #fff; }
+body.theme-dark .product button:hover { background: #b18472; }
+body.theme-dark .catalog-filters button { border-color: #a98a7b; color: #e9dcd3; }
+body.theme-dark .catalog-filters button:hover { background: #9a7061; color: #fff; }
+body.theme-dark .catalog-pagination span { color: #e8dcd3; }
+body.theme-dark .about { background: #382d28; }
+body.theme-dark .social-item { color: #c8b2a5; }
+body.theme-dark .social-icon { border-color: #59463d; background: #302622; color: #d3aa95; }
+body.theme-dark .social-item:hover .social-icon,
+body.theme-dark .social-item:focus-visible .social-icon { background: #9a7061; border-color: #9a7061; color: #fff; }
+body.theme-dark #cart { background: #2b2421; }
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select { border-color: #5a4941; background: #211c1a; color: #eee5de; }
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder { color: #a99488; }
+body.theme-dark .order-status { background: #382d28; color: #eee5de; border-left-color: #b58b78; }
+body.theme-dark .order-status.is-success { background: #29352b; border-left-color: #8ca982; }
+body.theme-dark .order-status.is-error { background: #3d2927; border-left-color: #c47b70; }
+body.theme-dark footer { background: #171312; color: #eee5de; }
+body.theme-dark .top-button,
+body.theme-dark .floating-cart-button { background: #9a7061; color: #fff; }
+body.theme-dark .cart-drawer { background: #2b2421; color: #eee5de; }
+body.theme-dark .cart-drawer-head,
+body.theme-dark .cart-drawer-foot { border-color: #4a3b34; }
+body.theme-dark .cart-drawer-close { color: #eee5de; }
+body.theme-dark .cart-item-visual { border-bottom-color: #4a3b34; }
+body.theme-dark .cart-item-thumb { background: #40332e; }
+body.theme-dark .cart-item-details span { color: #c4a99b; }
+body.theme-dark .cart-remove { color: #d39b86; }
+body.theme-dark .cart-checkout-button { background: #9a7061; color: #fff; }
+body.theme-dark .product-dialog { background: #2b2421; color: #eee5de; }
+body.theme-dark .product-dialog-photo { background: #382d28; }
+body.theme-dark .product-dialog-info p { color: #c4b2a7; }
+body.theme-dark .product-dialog-info button { background: #9a7061; color: #fff; }
+body.theme-dark .product-dialog-info button:hover { background: #b18472; }
+body.theme-dark .modal-close,
+body.theme-dark .viewer-close { background: rgba(48,39,34,.94); color: #f1e5dc; }
+body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
+@media (max-width: 700px) {
+    .theme-toggle { margin-top: 2px; }
+    body.theme-dark .hero-photo { box-shadow: 10px 10px 0 #493830; }
+}
+
 </style>
 </head>
 <body id="top">
@@ -871,6 +957,10 @@ footer a {
         <a href="#contacts">Контакты</a>
         <a href="#cart">Корзина</a>
     </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить тёмную тему" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-label">Тёмная тема</span>
+    </button>
 </header>
 <!-- HERO -->
 <section class="hero">
@@ -1323,6 +1413,41 @@ footer a {
 <!-- JAVASCRIPT -->
 <script>
 let cart = [];
+
+(function setupThemeSwitcher() {
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.body.classList.toggle('theme-dark', isDark);
+        button.setAttribute('aria-pressed', String(isDark));
+        button.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
+        button.querySelector('.theme-toggle-icon').textContent = isDark ? '☀' : '☾';
+        button.querySelector('.theme-toggle-label').textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', isDark ? '#211c1a' : '#fbf8f5');
+    }
+
+    let savedTheme = 'light';
+    try {
+        savedTheme = localStorage.getItem('larenkova-brand-theme') || 'light';
+    } catch (error) {
+        savedTheme = 'light';
+    }
+    applyTheme(savedTheme);
+
+    button.addEventListener('click', function() {
+        const nextTheme = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+            localStorage.setItem('larenkova-brand-theme', nextTheme);
+        } catch (error) {
+            /* Тема продолжает работать и без сохранения в браузере. */
+        }
+    });
+})();
+
 function add(name, price, imageSrc) {
     if (!imageSrc) {
         const card = Array.from(document.querySelectorAll('.products .product'))
