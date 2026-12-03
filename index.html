@@ -953,6 +953,260 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
     body.theme-dark .hero-photo { box-shadow: 10px 10px 0 #493830; }
 }
 
+
+/* REFINED CHECKOUT */
+#cart.checkout-section {
+    padding: 82px 8% 96px;
+    background: #f5efeb;
+}
+.checkout-heading {
+    max-width: 650px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+.checkout-eyebrow {
+    margin: 0 0 14px;
+    color: #a17d78;
+    font: 10px/1.4 Arial, sans-serif;
+    letter-spacing: 2.8px;
+}
+.checkout-heading h2 {
+    margin: 0 0 12px;
+    color: #594541;
+    font-size: clamp(34px, 4vw, 46px);
+}
+.checkout-heading > p:last-child {
+    margin: 0;
+    color: #806f69;
+    font: 14px/1.7 Arial, sans-serif;
+}
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: start;
+}
+.checkout-summary,
+.checkout-form-card {
+    min-width: 0;
+    padding: 32px;
+    background: #fffdfa;
+    border: 1px solid #eee3dc;
+    box-shadow: 0 14px 40px rgba(80, 57, 48, .055);
+}
+.checkout-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eee5df;
+}
+.checkout-step {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    background: #f2e8e2;
+    color: #9a7061;
+    font: 12px Arial, sans-serif;
+}
+.checkout-card-heading h3 {
+    margin: 0 0 5px;
+    color: #594541;
+    font-size: 19px;
+    font-weight: 400;
+}
+.checkout-card-heading p {
+    margin: 0;
+    color: #9a8981;
+    font: 12px/1.5 Arial, sans-serif;
+}
+#cart-items {
+    margin: 12px 0 0;
+    line-height: 1.5;
+    color: #806f69;
+    font: 14px/1.5 Arial, sans-serif;
+}
+#cart-items .cart-item {
+    padding: 14px 0;
+    margin: 0;
+    border-bottom: 1px solid #f0e9e4;
+}
+#cart-items .cart-item-details strong {
+    color: #594541;
+    font: 14px/1.4 Georgia, serif;
+}
+#cart-items .cart-item-details span {
+    color: #9a7061;
+    font-size: 13px;
+}
+#cart-items .cart-remove {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f7f0ec;
+    color: #9a7061;
+    font-size: 20px;
+}
+#cart-items .cart-remove:hover {
+    background: #eee0d8;
+}
+#cart-items .cart-item-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 2px;
+}
+#cart .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 19px;
+    border-top: 1px solid #e9ded7;
+    color: #594541;
+    font: 14px Arial, sans-serif;
+}
+#cart .total strong {
+    font: 24px Georgia, serif;
+}
+.checkout-delivery-note {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 16px;
+    background: #f7f1ed;
+}
+.checkout-note-mark {
+    color: #a17d78;
+    font-size: 18px;
+}
+.checkout-delivery-note p {
+    margin: 0;
+    color: #806f69;
+    font: 12px/1.65 Arial, sans-serif;
+}
+.checkout-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 14px;
+    padding-top: 22px;
+}
+.checkout-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: #6b5750;
+    font: 12px/1.4 Arial, sans-serif;
+}
+.checkout-field:nth-child(1),
+.checkout-field:nth-child(2),
+.checkout-field:nth-child(4),
+.checkout-field:nth-child(5),
+.checkout-field:nth-child(6) {
+    grid-column: 1 / -1;
+}
+.checkout-field span {
+    display: inline;
+    color: #a3948c;
+    font-size: 11px;
+}
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 13px 14px;
+    border: 1px solid #e6dcd5;
+    border-radius: 0;
+    outline: none;
+    background: #fff;
+    color: #51443f;
+    font: 13px/1.5 Arial, sans-serif;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.checkout-field input,
+.checkout-field select {
+    min-height: 46px;
+}
+.checkout-field textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+.checkout-field input::placeholder,
+.checkout-field textarea::placeholder {
+    color: #b2a49d;
+}
+.checkout-field input:focus,
+.checkout-field select:focus,
+.checkout-field textarea:focus {
+    border-color: #b18b7c;
+    box-shadow: 0 0 0 3px rgba(177, 139, 124, .12);
+}
+.checkout-consent,
+.checkout-footnote {
+    color: #9a8981;
+    font: 11px/1.6 Arial, sans-serif;
+}
+.checkout-consent { margin: 20px 0 14px; }
+.checkout-submit {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 0;
+    letter-spacing: 1.2px;
+}
+.checkout-submit:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+.checkout-footnote { margin: 13px 0 0; text-align: center; }
+body.theme-dark #cart.checkout-section { background: #241e1b; }
+body.theme-dark .checkout-heading h2,
+body.theme-dark .checkout-card-heading h3,
+body.theme-dark #cart .total,
+body.theme-dark #cart-items .cart-item-details strong { color: #eee5de; }
+body.theme-dark .checkout-heading > p:last-child,
+body.theme-dark .checkout-card-heading p,
+body.theme-dark .checkout-field,
+body.theme-dark .checkout-consent,
+body.theme-dark .checkout-footnote { color: #c4b2a7; }
+body.theme-dark .checkout-summary,
+body.theme-dark .checkout-form-card { background: #302825; border-color: #4a3b34; }
+body.theme-dark .checkout-card-heading { border-color: #4a3b34; }
+body.theme-dark .checkout-step { background: #493830; color: #e0b7a3; }
+body.theme-dark #cart-items .cart-item { border-color: #493b34; }
+body.theme-dark #cart-items .cart-remove { background: #493830; color: #e0b7a3; }
+body.theme-dark #cart .total { border-color: #4a3b34; }
+body.theme-dark .checkout-delivery-note { background: #3a2e29; }
+body.theme-dark .checkout-delivery-note p { color: #c4b2a7; }
+body.theme-dark .checkout-field input,
+body.theme-dark .checkout-field select,
+body.theme-dark .checkout-field textarea { background: #241e1b; border-color: #5a4941; color: #eee5de; }
+body.theme-dark .checkout-field input::placeholder,
+body.theme-dark .checkout-field textarea::placeholder { color: #a99488; }
+body.theme-dark .checkout-field input:focus,
+body.theme-dark .checkout-field select:focus,
+body.theme-dark .checkout-field textarea:focus { border-color: #b58b78; }
+@media (max-width: 820px) {
+    #cart.checkout-section { padding: 64px 6%; }
+    .checkout-layout { grid-template-columns: 1fr; max-width: 620px; }
+}
+@media (max-width: 520px) {
+    #cart.checkout-section { padding: 52px 18px 64px; }
+    .checkout-heading { margin-bottom: 26px; }
+    .checkout-summary, .checkout-form-card { padding: 22px 18px; }
+    .checkout-fields { grid-template-columns: 1fr; gap: 14px; }
+    .checkout-field { grid-column: 1 / -1; }
+    #cart-items .cart-item-thumb { width: 62px; height: 62px; flex-basis: 62px; }
+    #cart .total strong { font-size: 22px; }
+}
+
 </style>
 </head>
 <body id="top">
@@ -1322,34 +1576,62 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
     </div>
 </section>
 <!-- CART -->
-<section id="cart">
-    <h2>Корзина</h2>
-    <div id="cart-items">Корзина пока пуста.</div>
-    <div class="total" id="total">Итого: 0 ₽</div>
-    <div style="max-width:450px;margin-top:25px">
-        <input id="customer" placeholder="Ваше имя" autocomplete="name" required>
-        <input id="contact" placeholder="Телефон или другой контакт" autocomplete="tel" required>
-        <input id="deliveryCity" placeholder="Город доставки" autocomplete="address-level2" required>
-        <select id="deliveryMethod" required>
-            <option value="">Выберите способ доставки</option>
-            <option value="Калуга — бесплатная доставка">Калуга — бесплатная доставка</option>
-            <option value="СДЭК — до пункта выдачи">СДЭК — до пункта выдачи</option>
-            <option value="СДЭК — курьером">СДЭК — курьером</option>
-            <option value="Почта России">Почта России</option>
-            <option value="Нужна помощь с выбором доставки">Не знаю, помогите выбрать</option>
-        </select>
-        <textarea id="deliveryAddress" placeholder="Адрес или пункт выдачи (если уже знаете)"></textarea>
-        <textarea id="comment" placeholder="Комментарий к заказу"></textarea>
-        <p style="font:12px/1.5 Arial,sans-serif;color:#887a73;margin:8px 0 12px">
-            Стоимость доставки по России и окончательные детали мы согласуем с вами отдельно. По Калуге доставка бесплатная.
-        </p>
-        <p style="font:12px/1.5 Arial,sans-serif;color:#887a73;margin:12px 0">
-            Нажимая «Оформить заказ», вы соглашаетесь на обработку указанных данных для связи по вашему заказу.
-        </p>
-        <button class="btn" id="order-button" type="button" onclick="order()">
-            Оформить заказ
-        </button>
-        <div id="order-status" class="order-status" role="status" aria-live="polite" hidden></div>
+<section id="cart" class="checkout-section">
+    <div class="checkout-heading">
+        <p class="checkout-eyebrow">LARENKOVA BRAND · ОФОРМЛЕНИЕ</p>
+        <h2>Ваш заказ</h2>
+        <p>Остался последний шаг. Заполните данные, и мы свяжемся с вами, чтобы подтвердить заказ.</p>
+    </div>
+    <div class="checkout-layout">
+        <div class="checkout-summary">
+            <div class="checkout-card-heading">
+                <span class="checkout-step">01</span>
+                <div><h3>Состав заказа</h3><p>Проверьте выбранные изделия</p></div>
+            </div>
+            <div id="cart-items">Корзина пока пуста.</div>
+            <div class="total" id="total"><span>Итого</span><strong>0 ₽</strong></div>
+            <div class="checkout-delivery-note">
+                <span class="checkout-note-mark">✳</span>
+                <p>Доставка по Калуге бесплатная. В другие города отправим СДЭК или Почтой России. Стоимость согласуем отдельно.</p>
+            </div>
+        </div>
+        <div class="checkout-form-card">
+            <div class="checkout-card-heading">
+                <span class="checkout-step">02</span>
+                <div><h3>Данные для связи</h3><p>Чтобы мы могли подтвердить заказ</p></div>
+            </div>
+            <div class="checkout-fields">
+                <label class="checkout-field">Ваше имя
+                    <input id="customer" placeholder="Как к вам обращаться" autocomplete="name" required>
+                </label>
+                <label class="checkout-field">Телефон или другой контакт
+                    <input id="contact" placeholder="+7 или удобный мессенджер" autocomplete="tel" required>
+                </label>
+                <label class="checkout-field">Город
+                    <input id="deliveryCity" placeholder="Например, Калуга" autocomplete="address-level2" required>
+                </label>
+                <label class="checkout-field">Способ доставки
+                    <select id="deliveryMethod" required>
+                        <option value="">Выберите способ доставки</option>
+                        <option value="Калуга — бесплатная доставка">Калуга — бесплатная доставка</option>
+                        <option value="СДЭК — до пункта выдачи">СДЭК — до пункта выдачи</option>
+                        <option value="СДЭК — курьером">СДЭК — курьером</option>
+                        <option value="Почта России">Почта России</option>
+                        <option value="Нужна помощь с выбором доставки">Помогите выбрать доставку</option>
+                    </select>
+                </label>
+                <label class="checkout-field">Адрес или пункт выдачи <span>необязательно</span>
+                    <textarea id="deliveryAddress" placeholder="Если уже знаете, укажите здесь"></textarea>
+                </label>
+                <label class="checkout-field">Комментарий к заказу <span>необязательно</span>
+                    <textarea id="comment" placeholder="Пожелания или уточнения"></textarea>
+                </label>
+            </div>
+            <p class="checkout-consent">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для связи по вашему заказу.</p>
+            <button class="btn checkout-submit" id="order-button" type="button" onclick="order()">Оформить заказ</button>
+            <div id="order-status" class="order-status" role="status" aria-live="polite" hidden></div>
+            <p class="checkout-footnote">Оплата и окончательные детали доставки согласуются после подтверждения заказа.</p>
+        </div>
     </div>
 </section>
 <!-- CONTACTS -->
