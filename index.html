@@ -294,9 +294,15 @@ body.theme-dark .catalog-note { color: #c4b2a7; }
 /* PRODUCT VARIANTS */
 .product-with-variants .variant-label {
     display: block;
-    margin-top: 14px;
+    margin-top: auto;
+    padding-top: 14px;
     color: #806f65;
     font: 12px/1.4 'Manrope', sans-serif;
+}
+@media (min-width: 701px) {
+    .products .product-with-variants .price {
+        margin-top: 15px;
+    }
 }
 .product-with-variants .product-variant {
     display: block;
