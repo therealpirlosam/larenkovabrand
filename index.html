@@ -276,6 +276,21 @@ body.theme-dark .catalog-note { color: #c4b2a7; }
     background: #765954;
 }
 
+/* DESKTOP CATALOG ALIGNMENT AND VARIANT PRIORITY */
+.products .product-with-variants {
+    order: -1;
+}
+@media (min-width: 701px) {
+    .products .product {
+        display: flex;
+        flex-direction: column;
+    }
+    .products .product .price {
+        margin-top: auto;
+        padding-top: 15px;
+    }
+}
+
 /* PRODUCT VARIANTS */
 .product-with-variants .variant-label {
     display: block;
