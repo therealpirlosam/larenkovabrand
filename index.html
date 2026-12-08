@@ -414,6 +414,22 @@ body.theme-dark .product-with-variants .product-variant {
     font: 12px/1.4 Arial, sans-serif;
     text-decoration: none;
 }
+.vk-social-icon {
+    background: #0077ff;
+    border-color: #0077ff;
+    color: #fff;
+}
+.vk-social-icon img {
+    display: block;
+    width: 31px;
+    height: 31px;
+}
+.social-item:hover .vk-social-icon,
+.social-item:focus-visible .vk-social-icon {
+    background: #0066df;
+    border-color: #0066df;
+    color: #fff;
+}
 .social-icon {
     width: 58px;
     height: 58px;
@@ -964,6 +980,7 @@ body.theme-dark .catalog-filters button:hover { background: #9a7061; color: #fff
 body.theme-dark .catalog-pagination span { color: #e8dcd3; }
 body.theme-dark .about { background: #382d28; }
 body.theme-dark .social-item { color: #c8b2a5; }
+body.theme-dark .vk-social-icon { background: #0077ff; border-color: #0077ff; color: #fff; }
 body.theme-dark .social-icon { border-color: #59463d; background: #302622; color: #d3aa95; }
 body.theme-dark .social-item:hover .social-icon,
 body.theme-dark .social-item:focus-visible .social-icon { background: #9a7061; border-color: #9a7061; color: #fff; }
@@ -2076,8 +2093,8 @@ body, button, input, textarea, select {
             <span>Instagram</span>
         </a>
         <a class="social-item" href="https://vk.ru/larenkovabrand.shop" target="_blank" rel="noopener noreferrer" aria-label="Открыть группу Larenkova Brand ВКонтакте">
-            <span class="social-icon" aria-hidden="true">
-                <span style="font-size:19px;font-weight:500;letter-spacing:-1.4px;font-family:Arial,sans-serif">vk</span>
+            <span class="social-icon vk-social-icon" aria-hidden="true">
+                <img src="https://cdn.simpleicons.org/vk/FFFFFF" alt="" width="31" height="31">
             </span>
             <span>ВКонтакте</span>
         </a>
