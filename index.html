@@ -1203,6 +1203,10 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
     font: 11px/1.6 Arial, sans-serif;
 }
 .checkout-consent { margin: 20px 0 14px; }
+.consent-checkbox { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+.consent-checkbox input[type="checkbox"] { width: 17px; min-width: 17px; height: 17px; margin: 2px 0 0; accent-color: #765954; }
+.consent-checkbox a { color: #765954; text-decoration: underline; text-underline-offset: 2px; }
+body.theme-dark .consent-checkbox a { color: #d7ad98; }
 .checkout-submit {
     width: 100%;
     min-height: 52px;
@@ -1945,7 +1949,7 @@ body, button, input, textarea, select {
                     <input id="customReference" type="url" placeholder="Ссылка на изображение или подборку">
                 </label>
             </div>
-            <p class="custom-order-consent">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для связи по вашей заявке.</p>
+            <label class="custom-order-consent consent-checkbox"><input type="checkbox" id="customPersonalDataConsent" required> Я даю согласие на обработку персональных данных для рассмотрения моей индивидуальной заявки в соответствии с <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>.</label>
             <button type="button" class="btn custom-order-submit" id="customOrderButton" onclick="sendCustomOrder()">Отправить заявку</button>
             <div id="customOrderStatus" class="custom-order-status" role="status" aria-live="polite" hidden></div>
             <p class="custom-order-footnote">Есть фотография или рисунок? После отправки заявки их можно прислать нам в <a href="https://t.me/larenkova_brand" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
@@ -2050,7 +2054,7 @@ body, button, input, textarea, select {
                     <textarea id="comment" placeholder="Пожелания или уточнения"></textarea>
                 </label>
             </div>
-            <p class="checkout-consent">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для связи по вашему заказу.</p>
+            <label class="checkout-consent consent-checkbox"><input type="checkbox" id="orderPersonalDataConsent" required> Я даю согласие на обработку персональных данных для оформления и исполнения моего заказа в соответствии с <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>.</label>
             <button class="btn checkout-submit" id="order-button" type="button" onclick="order()">Оформить заказ</button>
             <div id="order-status" class="order-status" role="status" aria-live="polite" hidden></div>
             <p class="checkout-footnote">Оплата и окончательные детали доставки согласуются после подтверждения заказа.</p>
@@ -2093,6 +2097,7 @@ body, button, input, textarea, select {
     <p>LARENKOVA BRAND</p>
     <p>Изделия ручной работы</p>
     <p>© 2026</p>
+    <p><a href="/privacy.html">Политика обработки персональных данных</a></p>
 </footer>
 <!-- PRODUCT DETAILS -->
 <div class="product-modal" id="productModal" aria-hidden="true">
@@ -2243,6 +2248,15 @@ async function order() {
     const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
     const button = document.getElementById('order-button');
     const status = document.getElementById('order-status');
+    const consent = document.getElementById('orderPersonalDataConsent');
+
+    if (!consent.checked) {
+        status.hidden = false;
+        status.className = 'order-status is-error';
+        status.textContent = 'Для отправки заказа необходимо дать согласие на обработку персональных данных.';
+        consent.focus();
+        return;
+    }
 
     if (!name || !contact || !deliveryCity || !deliveryMethod) {
         alert('Укажите имя, контакт, город и способ доставки');
@@ -2300,6 +2314,7 @@ async function order() {
         document.getElementById('deliveryMethod').value = '';
         document.getElementById('deliveryAddress').value = '';
         document.getElementById('comment').value = '';
+        consent.checked = false;
         status.className = 'order-status is-success';
         status.innerHTML = '<strong>Спасибо! Ваш заказ принят.</strong>Мы получили заявку и скоро свяжемся с вами по указанному контакту. Подтвердим состав заказа, способ оплаты и детали доставки.';
     } catch (error) {
@@ -2318,6 +2333,15 @@ async function sendCustomOrder() {
     const reference = document.getElementById('customReference').value.trim();
     const button = document.getElementById('customOrderButton');
     const status = document.getElementById('customOrderStatus');
+    const consent = document.getElementById('customPersonalDataConsent');
+
+    if (!consent.checked) {
+        status.hidden = false;
+        status.className = 'custom-order-status is-error';
+        status.textContent = 'Для отправки заявки необходимо дать согласие на обработку персональных данных.';
+        consent.focus();
+        return;
+    }
 
     if (!name || !contact || !type || !idea) {
         status.hidden = false;
@@ -2362,6 +2386,7 @@ async function sendCustomOrder() {
         document.getElementById('customType').value = '';
         document.getElementById('customIdea').value = '';
         document.getElementById('customReference').value = '';
+        consent.checked = false;
         status.className = 'custom-order-status is-success';
         status.innerHTML = '<strong>Заявка отправлена!</strong> Мы получили вашу идею и скоро свяжемся с вами, чтобы обсудить детали, стоимость и сроки.';
     } catch (error) {
