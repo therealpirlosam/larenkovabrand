@@ -1417,6 +1417,73 @@ body.theme-dark .yarn-selected-chip { background:#493831; color:#eee5de; }
  .yarn-picker-search { font-size:11px!important; }
 }
 
+
+/* YARN PICKER: CONTAINMENT AND EASY COLLAPSE */
+.custom-order-form-card,
+.custom-order-fields,
+.custom-order-field,
+.yarn-picker {
+    min-width: 0;
+    max-width: 100%;
+}
+.yarn-picker {
+    display: block;
+    width: 100%;
+    grid-column: 1 / -1;
+    overflow: visible;
+}
+.yarn-picker summary {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    width: 100%;
+    min-width: 0;
+    background: #fbf8f5;
+    box-shadow: 0 3px 8px rgba(81,68,56,.05);
+}
+.yarn-picker[open] summary::after {
+    content: 'Свернуть ×';
+    flex: 0 0 auto;
+    font: 11px/1 'Manrope',sans-serif;
+    white-space: nowrap;
+}
+.yarn-picker-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+.yarn-picker-toolbar,
+.yarn-picker-categories,
+.yarn-picker-grid,
+.yarn-selected {
+    min-width: 0;
+    max-width: 100%;
+}
+.yarn-picker-grid {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: hidden;
+}
+.yarn-color-option,
+.yarn-color-photo,
+.yarn-color-photo img {
+    min-width: 0;
+    max-width: 100%;
+}
+.yarn-color-photo img {
+    object-fit: contain;
+}
+@media (max-width: 600px) {
+    .yarn-picker summary {
+        top: 0;
+        padding: 13px 12px;
+    }
+    .yarn-picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 /* INDIVIDUAL CUSTOM ORDERS */
 .custom-order-section {
     background: #f5efeb;
