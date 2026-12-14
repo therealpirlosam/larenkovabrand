@@ -142,19 +142,36 @@ nav a {
     align-items: center;
     justify-content: center;
 }
-.hero-photo img {
-    display: block;
+.hero-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 0;
+    color: #171311;
+    text-align: center;
 }
-body:not(.theme-dark) .hero-photo img {
-    filter: brightness(0);
+.hero-wordmark-name {
+    font-family: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(42px, 5.2vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.075em;
+    white-space: nowrap;
 }
-body.theme-dark .hero-photo img {
-    filter: none;
+.hero-wordmark-brand {
+    margin-top: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+}
+body.theme-dark .hero-wordmark { color: #eee3da; }
+body:not(.theme-dark) .hero-wordmark { color: #171311; }
+@media (max-width: 600px) {
+    .hero-wordmark-name { font-size: clamp(38px, 10vw, 58px); }
+    .hero-wordmark-brand { font-size: 10px; margin-top: 9px; }
 }
 /* SECTIONS */
 section {
@@ -1744,7 +1761,7 @@ body, button, input, textarea, select {
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body id="top">
 <header>
@@ -1777,10 +1794,11 @@ body, button, input, textarea, select {
             Создано вручную. С любовью к каждой детали.
         </p>
     </div>
-    <div class="hero-photo">
-        <img
-            src="images/larenkova-original-clean-cream.png"
-            alt="Логотип Larenkova Brand">
+    <div class="hero-photo" aria-label="Larenkova Brand">
+        <div class="hero-wordmark">
+            <span class="hero-wordmark-name">LARENKOVA</span>
+            <span class="hero-wordmark-brand">BRAND</span>
+        </div>
     </div>
 </section>
 <!-- CATALOG -->
