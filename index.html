@@ -1484,6 +1484,27 @@ body.theme-dark .yarn-selected-chip { background:#493831; color:#eee5de; }
     }
 }
 
+
+/* YARN PICKER: DARK THEME AND PHOTO SCALE */
+body.theme-dark .yarn-picker summary {
+    background: #302825 !important;
+    color: #eee5de !important;
+    border-color: #4a3b34;
+}
+body.theme-dark .yarn-picker summary::after {
+    color: #d7ad98 !important;
+}
+body.theme-dark .yarn-color-photo {
+    background: #241e1b;
+}
+.yarn-color-option[data-color-id="64"] .yarn-color-photo img,
+.yarn-color-option[data-color-id="76"] .yarn-color-photo img {
+    transform: scale(1.18);
+}
+.yarn-color-option[data-color-id="79"] .yarn-color-photo img {
+    transform: scale(1.28);
+}
+
 /* INDIVIDUAL CUSTOM ORDERS */
 .custom-order-section {
     background: #f5efeb;
