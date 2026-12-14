@@ -1723,10 +1723,23 @@ body, button, input, textarea, select {
     font-family: 'Manrope', sans-serif;
 }
 
-/* FIX: visual scale for yarn photos with different transparent margins */
-.yarn-color-option[data-color-id="64"] .yarn-color-photo img { transform: scale(1.12) !important; }
-.yarn-color-option[data-color-id="76"] .yarn-color-photo img { transform: scale(2.35) !important; }
-.yarn-color-option[data-color-id="79"] .yarn-color-photo img { transform: scale(1.85) !important; }
+/* YARN IMAGE SIZE FIX: enlarge the actual image box and crop its transparent margins */
+.yarn-color-photo { position: relative !important; }
+.yarn-color-option[data-color-id="64"] .yarn-color-photo img {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    width: 112% !important; height: 112% !important; max-width: none !important;
+    transform: translate(-50%, -50%) !important;
+}
+.yarn-color-option[data-color-id="76"] .yarn-color-photo img {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    width: 235% !important; height: 235% !important; max-width: none !important;
+    transform: translate(-50%, -50%) !important;
+}
+.yarn-color-option[data-color-id="79"] .yarn-color-photo img {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    width: 185% !important; height: 185% !important; max-width: none !important;
+    transform: translate(-50%, -50%) !important;
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
