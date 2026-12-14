@@ -2308,6 +2308,7 @@ async function order() {
 
     const payload = {
         subject: 'Новый заказ Larenkova Brand',
+        company_website: document.getElementById('orderWebsite').value,
         name,
         contact,
         comment: comment || 'Не указан',
@@ -2391,6 +2392,7 @@ async function sendCustomOrder() {
 
     const payload = {
         subject: 'Заявка на индивидуальный заказ Larenkova Brand',
+        company_website: document.getElementById('customWebsite').value,
         name,
         contact,
         custom_order_type: type,
