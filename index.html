@@ -142,6 +142,19 @@ nav a {
     align-items: center;
     justify-content: center;
 }
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+body:not(.theme-dark) .hero-photo img {
+    filter: brightness(.28) sepia(.18);
+}
+body.theme-dark .hero-photo img {
+    filter: none;
+}
 .hero-wordmark {
     display: flex;
     flex-direction: column;
@@ -748,9 +761,10 @@ footer a {
         font-size: 46px;
     }
     .hero-photo {
-        height: 390px;
+        height: 300px;
         max-width: 100%;
-        box-shadow: 10px 10px 0 #e7d8d0;
+        box-shadow: none;
+        background: transparent;
     }
 }
 @media (max-width: 600px) {
