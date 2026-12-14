@@ -151,7 +151,10 @@ nav a {
     border-radius: 0;
 }
 body:not(.theme-dark) .hero-photo img {
-    filter: brightness(.38) sepia(.25);
+    filter: brightness(0);
+}
+body.theme-dark .hero-photo img {
+    filter: none;
 }
 /* SECTIONS */
 section {
@@ -1776,7 +1779,7 @@ body, button, input, textarea, select {
     </div>
     <div class="hero-photo">
         <img
-            src="images/larenkova-logo.svg"
+            src="images/larenkova-logo-original-cream.png"
             alt="Логотип Larenkova Brand">
     </div>
 </section>
