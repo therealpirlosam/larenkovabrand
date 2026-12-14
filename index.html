@@ -1722,6 +1722,11 @@ h2, h3 { letter-spacing: -0.012em; }
 body, button, input, textarea, select {
     font-family: 'Manrope', sans-serif;
 }
+
+/* FIX: visual scale for yarn photos with different transparent margins */
+.yarn-color-option[data-color-id="64"] .yarn-color-photo img { transform: scale(1.12) !important; }
+.yarn-color-option[data-color-id="76"] .yarn-color-photo img { transform: scale(2.35) !important; }
+.yarn-color-option[data-color-id="79"] .yarn-color-photo img { transform: scale(1.85) !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2910,15 +2915,3 @@ window.addEventListener('scroll', function() {
 <div class="cart-drawer-backdrop" onclick="toggleCart(false)" aria-hidden="true"></div>
 </body>
 </html>
-
-
-/* FIX: одинаковый визуальный масштаб трёх PNG с разными прозрачными полями */
-.yarn-color-option[data-color-id="64"] .yarn-color-photo img {
-    transform: scale(1.12);
-}
-.yarn-color-option[data-color-id="76"] .yarn-color-photo img {
-    transform: scale(2.35);
-}
-.yarn-color-option[data-color-id="79"] .yarn-color-photo img {
-    transform: scale(1.85);
-}
