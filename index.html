@@ -1370,6 +1370,50 @@ body.theme-dark .checkout-handwritten-note { color: #d7ad98; }
     .checkout-handwritten-note span { font-size: 25px; }
 }
 
+
+/* YARN COLOUR PICKER */
+.yarn-picker { margin: 18px 0 4px; border: 1px solid #e8ddd5; background: #fbf8f5; }
+.yarn-picker summary { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 16px; cursor:pointer; list-style:none; color:#594541; font:500 13px/1.5 'Manrope',sans-serif; }
+.yarn-picker summary::-webkit-details-marker { display:none; }
+.yarn-picker summary::after { content:'＋'; color:#9a7061; font-size:18px; font-weight:300; }
+.yarn-picker[open] summary::after { content:'−'; }
+.yarn-picker-summary-note { display:block; margin-top:3px; color:#9a8981; font-size:10px; font-weight:400; }
+.yarn-picker-content { padding:0 14px 15px; border-top:1px solid #eee5df; }
+.yarn-picker-toolbar { display:flex; gap:9px; align-items:center; margin:13px 0 10px; }
+.yarn-picker-search { flex:1; min-width:0; margin:0!important; padding:10px 12px!important; border:1px solid #e6dcd5!important; background:#fff!important; font:12px 'Manrope',sans-serif!important; }
+.yarn-picker-count { flex:0 0 auto; color:#9a8981; font:10px 'Manrope',sans-serif; white-space:nowrap; }
+.yarn-picker-categories { display:flex; gap:7px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:thin; }
+.yarn-picker-categories button { flex:0 0 auto; padding:7px 11px; border:1px solid #e5d9d1; border-radius:20px; background:transparent; color:#806f69; font:10px 'Manrope',sans-serif; cursor:pointer; }
+.yarn-picker-categories button.is-active { border-color:#765954; background:#765954; color:#fff; }
+.yarn-picker-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; max-height:310px; overflow:auto; padding:2px 3px 3px 0; }
+.yarn-color-option { display:flex; align-items:center; gap:8px; min-width:0; padding:8px 7px; border:1px solid #eee5df; background:#fffdfa; color:#66544d; text-align:left; cursor:pointer; font:10px/1.3 'Manrope',sans-serif; transition:border-color .15s,background .15s; }
+.yarn-color-option:hover { border-color:#b99b8d; }
+.yarn-color-option.is-selected { border-color:#8c6b5e; background:#f4ebe5; box-shadow:inset 0 0 0 1px #8c6b5e; }
+.yarn-color-dot { width:22px; height:22px; flex:0 0 22px; border:1px solid rgba(70,55,48,.14); border-radius:50%; background:var(--swatch); }
+.yarn-color-name { min-width:0; overflow-wrap:anywhere; }
+.yarn-selected { display:flex; flex-wrap:wrap; gap:6px; min-height:0; margin-top:10px; }
+.yarn-selected:empty { display:none; }
+.yarn-selected-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border-radius:20px; background:#eee4de; color:#66544d; font:10px 'Manrope',sans-serif; }
+.yarn-selected-chip button { padding:0; border:0; background:none; color:#80675d; font-size:14px; cursor:pointer; }
+.yarn-picker-hint { margin:9px 0 0; color:#a3948c; font:10px/1.5 'Manrope',sans-serif; }
+.yarn-picker-empty { grid-column:1/-1; padding:18px 8px; color:#9a8981; text-align:center; font:11px 'Manrope',sans-serif; }
+body.theme-dark .yarn-picker { border-color:#4a3b34; background:#302825; }
+body.theme-dark .yarn-picker summary { color:#eee5de; }
+body.theme-dark .yarn-picker-content { border-color:#4a3b34; }
+body.theme-dark .yarn-picker-search, body.theme-dark .yarn-color-option { background:#241e1b!important; border-color:#5a4941; color:#eee5de; }
+body.theme-dark .yarn-color-option.is-selected { background:#493831!important; border-color:#b58b78; }
+body.theme-dark .yarn-picker-categories button { border-color:#65564c; color:#d7c5ba; }
+body.theme-dark .yarn-picker-categories button.is-active { background:#765954; color:#fff; }
+body.theme-dark .yarn-selected-chip { background:#493831; color:#eee5de; }
+@media(max-width:600px) {
+ .yarn-picker summary { padding:13px 12px; }
+ .yarn-picker-content { padding:0 10px 12px; }
+ .yarn-picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-height:280px; }
+ .yarn-color-option { padding:7px 6px; gap:7px; font-size:9px; }
+ .yarn-color-dot { width:20px; height:20px; flex-basis:20px; }
+ .yarn-picker-search { font-size:11px!important; }
+}
+
 /* INDIVIDUAL CUSTOM ORDERS */
 .custom-order-section {
     background: #f5efeb;
@@ -1963,6 +2007,20 @@ body, button, input, textarea, select {
                 <label class="custom-order-field">Опишите задумку
                     <textarea id="customIdea" rows="4" placeholder="Форма, размер, цвет, детали или любые пожелания" required></textarea>
                 </label>
+
+                <details class="yarn-picker" id="yarnPicker">
+                    <summary><span>Палитра пряжи <span class="yarn-picker-summary-note">102 оттенка · можно выбрать несколько</span></span></summary>
+                    <div class="yarn-picker-content">
+                        <div class="yarn-picker-toolbar">
+                            <input class="yarn-picker-search" id="yarnColorSearch" type="search" placeholder="Найти оттенок…" aria-label="Поиск оттенка">
+                            <span class="yarn-picker-count" id="yarnColorCount">0 выбрано</span>
+                        </div>
+                        <div class="yarn-picker-categories" id="yarnColorCategories" aria-label="Категории оттенков"></div>
+                        <div class="yarn-picker-grid" id="yarnColorGrid"></div>
+                        <div class="yarn-selected" id="yarnSelected" aria-live="polite"></div>
+                        <p class="yarn-picker-hint">Оттенки на экране могут немного отличаться от реального цвета пряжи из-за освещения и настроек дисплея.</p>
+                    </div>
+                </details>
                 <label class="custom-order-field">Ссылка на фото-пример <span>необязательно</span>
                     <input id="customReference" type="url" placeholder="Ссылка на изображение или подборку">
                 </label>
@@ -2362,6 +2420,46 @@ async function order() {
         button.textContent = 'Оформить заказ';
     }
 }
+
+const yarnPalette = [{"id":1,"name":"Голубой лёд","hex":"#A8C8E8","swatch":"#A8C8E8"},{"id":2,"name":"Тёплый беж","hex":"#D8C8B8","swatch":"#D8C8B8"},{"id":3,"name":"Цветочный микс","hex":"#D8D8D8","swatch":"linear-gradient(135deg,#e7b4bf,#d8c8e8,#a8c8e8)"},{"id":4,"name":"Графит","hex":"#585858","swatch":"#585858"},{"id":5,"name":"Какао","hex":"#483838","swatch":"#483838"},{"id":6,"name":"Морская волна","hex":"#387888","swatch":"#387888"},{"id":7,"name":"Персиковый сорбет","hex":"#F8B898","swatch":"#F8B898"},{"id":8,"name":"Сиреневая дымка","hex":"#C8A8C8","swatch":"#C8A8C8"},{"id":9,"name":"Песочный","hex":"#B8A878","swatch":"#B8A878"},{"id":10,"name":"Лавандовый лёд","hex":"#C8B8D8","swatch":"#C8B8D8"},{"id":11,"name":"Пудровая роза","hex":"#D8B8B8","swatch":"#D8B8B8"},{"id":12,"name":"Оливковый","hex":"#686848","swatch":"#686848"},{"id":13,"name":"Тёмный шоколад","hex":"#483838","swatch":"#483838"},{"id":14,"name":"Сиреневый","hex":"#B898C8","swatch":"#B898C8"},{"id":15,"name":"Небесно-голубой","hex":"#88A8D8","swatch":"#88A8D8"},{"id":16,"name":"Цветочный сад","hex":"#E8E8E8","swatch":"linear-gradient(135deg,#e8b8c8,#e8d888,#98c8a8)"},{"id":17,"name":"Бирюзовый","hex":"#E8E8E8","swatch":"#38b8b0"},{"id":18,"name":"Нежно-голубой","hex":"#78A8D8","swatch":"#78A8D8"},{"id":19,"name":"Солнечный жёлтый","hex":"#E8E8E8","swatch":"#e8c848"},{"id":20,"name":"Чёрный","hex":"#282828","swatch":"#282828"},{"id":21,"name":"Ежевичный","hex":"#382838","swatch":"#382838"},{"id":22,"name":"Ночной синий","hex":"#283848","swatch":"#283848"},{"id":23,"name":"Снежный","hex":"#F8E8E8","swatch":"#F8E8E8"},{"id":24,"name":"Медовый беж","hex":"#C8A878","swatch":"#C8A878"},{"id":25,"name":"Горчичный","hex":"#C89858","swatch":"#C89858"},{"id":26,"name":"Льняной","hex":"#E8E8E8","swatch":"#d8c8a8"},{"id":27,"name":"Янтарный","hex":"#D8A848","swatch":"#D8A848"},{"id":28,"name":"Капучино","hex":"#785848","swatch":"#785848"},{"id":29,"name":"Мятная бирюза","hex":"#48C8B8","swatch":"#48C8B8"},{"id":30,"name":"Серо-бежевый","hex":"#C8B8B8","swatch":"#C8B8B8"},{"id":31,"name":"Малина","hex":"#C84878","swatch":"#C84878"},{"id":32,"name":"Терракота","hex":"#A84838","swatch":"#A84838"},{"id":33,"name":"Ванильный крем","hex":"#F8E8C8","swatch":"#F8E8C8"},{"id":34,"name":"Радужный микс","hex":"#E8E8E8","swatch":"linear-gradient(135deg,#e8a8b8,#e8d888,#88b8d8,#a8c898)"},{"id":35,"name":"Сливочный беж","hex":"#E8D8C8","swatch":"#E8D8C8"},{"id":36,"name":"Серый жемчуг","hex":"#B8A898","swatch":"#B8A898"},{"id":37,"name":"Светлый тауп","hex":"#E8E8E8","swatch":"#b8a898"},{"id":38,"name":"Розовый зефир","hex":"#E8B8C8","swatch":"#E8B8C8"},{"id":39,"name":"Молочный","hex":"#E8E8D8","swatch":"#E8E8D8"},{"id":40,"name":"Пыльная сирень","hex":"#B898A8","swatch":"#B898A8"},{"id":41,"name":"Розовый кварц","hex":"#D8B8B8","swatch":"#D8B8B8"},{"id":42,"name":"Стальной голубой","hex":"#A8A8B8","swatch":"#A8A8B8"},{"id":43,"name":"Серебристый","hex":"#C8C8C8","swatch":"#C8C8C8"},{"id":44,"name":"Сиренево-голубой микс","hex":"#D8C8E8","swatch":"#D8C8E8"},{"id":45,"name":"Пепельная роза","hex":"#A89898","swatch":"#A89898"},{"id":46,"name":"Розовый микс","hex":"#C87878","swatch":"#C87878"},{"id":47,"name":"Светло-серый","hex":"#B8B8B8","swatch":"#B8B8B8"},{"id":48,"name":"Ваниль","hex":"#E8D8B8","swatch":"#E8D8B8"},{"id":49,"name":"Пудрово-лиловый","hex":"#B8A8A8","swatch":"#B8A8A8"},{"id":50,"name":"Карамель","hex":"#C89878","swatch":"#C89878"},{"id":51,"name":"Алый","hex":"#E83838","swatch":"#E83838"},{"id":52,"name":"Мятный лёд","hex":"#B8C8C8","swatch":"#B8C8C8"},{"id":53,"name":"Фисташковый","hex":"#C8B888","swatch":"#C8B888"},{"id":54,"name":"Бледно-розовый","hex":"#E8D8D8","swatch":"#E8D8D8"},{"id":55,"name":"Цветочная пастель","hex":"#E8E8E8","swatch":"linear-gradient(135deg,#e8c8d8,#d8d0e8,#c8e0d8)"},{"id":56,"name":"Брусничный","hex":"#682848","swatch":"#682848"},{"id":57,"name":"Сапфировый","hex":"#283878","swatch":"#283878"},{"id":58,"name":"Корица","hex":"#885848","swatch":"#885848"},{"id":59,"name":"Яркая фуксия","hex":"#E8B8D8","swatch":"#E8B8D8"},{"id":60,"name":"Розовая пудра","hex":"#A86888","swatch":"#A86888"},{"id":61,"name":"Белоснежный","hex":"#E8E8E8","swatch":"#f4f1ed"},{"id":62,"name":"Серо-бирюзовый","hex":"#98A8B8","swatch":"#98A8B8"},{"id":63,"name":"Малиновый","hex":"#A82848","swatch":"#A82848"},{"id":64,"name":"Пшеничный","hex":"#D8B898","swatch":"#D8B898"},{"id":65,"name":"Ледяной голубой","hex":"#B8C8D8","swatch":"#B8C8D8"},{"id":66,"name":"Тёмный графит","hex":"#282838","swatch":"#282838"},{"id":67,"name":"Лайм","hex":"#B8C878","swatch":"#B8C878"},{"id":68,"name":"Серо-бежевый меланж","hex":"#E8E8E8","swatch":"#b8aaa0"},{"id":69,"name":"Аквамарин","hex":"#A8E8D8","swatch":"#A8E8D8"},{"id":70,"name":"Электрик","hex":"#E8E8E8","swatch":"#2878d8"},{"id":71,"name":"Изумрудный","hex":"#288858","swatch":"#288858"},{"id":72,"name":"Сиреневый туман","hex":"#D8D8E8","swatch":"#D8D8E8"},{"id":73,"name":"Лимонный","hex":"#E8D848","swatch":"#E8D848"},{"id":74,"name":"Джинсовый голубой","hex":"#7898B8","swatch":"#7898B8"},{"id":75,"name":"Индиго","hex":"#485888","swatch":"#485888"},{"id":76,"name":"Фисташковый лёд","hex":"#C8D8A8","swatch":"#C8D8A8"},{"id":77,"name":"Неоновый лайм","hex":"#C8E878","swatch":"#C8E878"},{"id":78,"name":"Бирюзовый лёд","hex":"#88D8E8","swatch":"#88D8E8"},{"id":79,"name":"Белый с чёрным меланжем","hex":"#E8E8E8","swatch":"linear-gradient(135deg,#f5f3ef 0 60%,#383838 60% 68%,#f5f3ef 68%)"},{"id":80,"name":"Шалфей","hex":"#E8E8E8","swatch":"#9aaa88"},{"id":81,"name":"Голубой деним","hex":"#78A8C8","swatch":"#78A8C8"},{"id":82,"name":"Хаки","hex":"#887858","swatch":"#887858"},{"id":83,"name":"Песочный меланж","hex":"#E8D8C8","swatch":"#E8D8C8"},{"id":84,"name":"Кораллово-красный","hex":"#D83838","swatch":"#D83838"},{"id":85,"name":"Ржавчина","hex":"#884828","swatch":"#884828"},{"id":86,"name":"Яркая бирюза","hex":"#E8E8E8","swatch":"#18b8b0"},{"id":87,"name":"Светлая мята","hex":"#98C8C8","swatch":"#98C8C8"},{"id":88,"name":"Абрикосовый крем","hex":"#E8C8A8","swatch":"#E8C8A8"},{"id":89,"name":"Коралловый","hex":"#E88898","swatch":"#E88898"},{"id":90,"name":"Мандариновый","hex":"#E86838","swatch":"#E86838"},{"id":91,"name":"Хвойный","hex":"#484838","swatch":"#484838"},{"id":92,"name":"Тёмная бирюза","hex":"#284848","swatch":"#284848"},{"id":93,"name":"Фиолетовый","hex":"#684888","swatch":"#684888"},{"id":94,"name":"Салатовый","hex":"#88D888","swatch":"#88D888"},{"id":95,"name":"Аметист","hex":"#684888","swatch":"#684888"},{"id":96,"name":"Ягодный","hex":"#E8E8E8","swatch":"#983858"},{"id":97,"name":"Фуксия","hex":"#A83888","swatch":"#A83888"},{"id":98,"name":"Молочный меланж","hex":"#E8E8E8","swatch":"#e2d9cc"},{"id":99,"name":"Банановый крем","hex":"#E8D888","swatch":"#E8D888"},{"id":100,"name":"Шалфейный лёд","hex":"#A8B898","swatch":"#A8B898"},{"id":101,"name":"Изумрудный тёмный","hex":"#286848","swatch":"#286848"},{"id":102,"name":"Винный","hex":"#683838","swatch":"#683838"}];
+const yarnCategories = [
+ {name:'Все',test:()=>true},
+ {name:'Нейтральные',test:c=>['Графит','Какао','Тёплый беж','Песочный','Чёрный','Снежный','Медовый беж','Льняной','Капучино','Серо-бежевый','Сливочный беж','Серый жемчуг','Светлый тауп','Молочный','Серебристый','Светло-серый','Ваниль','Карамель','Белоснежный','Пшеничный','Тёмный графит','Песочный меланж','Ржавчина','Хаки','Молочный меланж'].includes(c.name)},
+ {name:'Розовые и красные',test:c=>/роз|малин|малина|фукси|алый|коралл|ягод|бруснич|винн|терракот|ежевич|пудровая/.test(c.name.toLowerCase())},
+ {name:'Синие и бирюзовые',test:c=>/голуб|син|бирюз|аквамарин|индиго|сапфир|электрик|морская волна/.test(c.name.toLowerCase())},
+ {name:'Зелёные',test:c=>/зел|мят|олив|фисташ|лайм|шалф|хвой|хаки|изумруд|салат/.test(c.name.toLowerCase())},
+ {name:'Жёлтые и оранжевые',test:c=>/жёлт|желт|лимон|банан|янтар|горч|мандар|абрикос|персик|медов|корица/.test(c.name.toLowerCase())},
+ {name:'Сиреневые',test:c=>/сирен|лаванд|фиолет|аметист|лилов/.test(c.name.toLowerCase())},
+ {name:'Меланж и миксы',test:c=>/микс|меланж|сад|пастель/.test(c.name.toLowerCase())}
+];
+const selectedYarn = new Map();
+let activeYarnCategory = 'Все';
+function renderYarnPalette() {
+ const grid=document.getElementById('yarnColorGrid');
+ const cats=document.getElementById('yarnColorCategories');
+ if(!grid||!cats)return;
+ if(!cats.dataset.ready){
+  cats.innerHTML=yarnCategories.map(c=>'<button type="button" data-category="'+c.name+'" class="'+(c.name===activeYarnCategory?'is-active':'')+'">'+c.name+'</button>').join('');
+  cats.dataset.ready='1';
+ }
+ const q=(document.getElementById('yarnColorSearch').value||'').trim().toLowerCase();
+ const category=yarnCategories.find(c=>c.name===activeYarnCategory)||yarnCategories[0];
+ const shown=yarnPalette.filter(c=>category.test(c)&&c.name.toLowerCase().includes(q));
+ grid.innerHTML=shown.length?shown.map(c=>'<button type="button" class="yarn-color-option '+(selectedYarn.has(c.id)?'is-selected':'')+'" data-color-id="'+c.id+'" aria-pressed="'+selectedYarn.has(c.id)+'"><span class="yarn-color-dot" style="--swatch:'+c.swatch+'"></span><span class="yarn-color-name">'+c.name+'</span></button>').join(''):'<div class="yarn-picker-empty">Ничего не найдено. Попробуйте другой запрос.</div>';
+ document.getElementById('yarnColorCount').textContent=selectedYarn.size+' выбрано';
+ document.getElementById('yarnSelected').innerHTML=Array.from(selectedYarn.values()).map(c=>'<span class="yarn-selected-chip">'+c.name+' <button type="button" data-remove-color="'+c.id+'" aria-label="Убрать '+c.name+'">×</button></span>').join('');
+}
+document.addEventListener('click',e=>{
+ const cat=e.target.closest('[data-category]');
+ if(cat){activeYarnCategory=cat.dataset.category;document.querySelectorAll('#yarnColorCategories button').forEach(b=>b.classList.toggle('is-active',b===cat));renderYarnPalette();return;}
+ const opt=e.target.closest('[data-color-id]');
+ if(opt){const id=Number(opt.dataset.colorId);const c=yarnPalette.find(x=>x.id===id);if(selectedYarn.has(id))selectedYarn.delete(id);else selectedYarn.set(id,c);renderYarnPalette();return;}
+ const remove=e.target.closest('[data-remove-color]');
+ if(remove){selectedYarn.delete(Number(remove.dataset.removeColor));renderYarnPalette();}
+});
+document.addEventListener('input',e=>{if(e.target.id==='yarnColorSearch')renderYarnPalette();});
+renderYarnPalette();
+
 async function sendCustomOrder() {
     if (isSpamSubmission("customWebsite")) return;
 
@@ -2396,7 +2494,7 @@ async function sendCustomOrder() {
         name,
         contact,
         custom_order_type: type,
-        idea_description: idea,
+        idea_description: idea + (selectedYarn.size ? '\n\nВыбранные оттенки пряжи: ' + Array.from(selectedYarn.values()).map(c=>c.name).join(', ') : ''),
         reference_link: reference || 'Не указан',
         form_source: 'Индивидуальный заказ на сайте Larenkova Brand'
     };
@@ -2426,6 +2524,8 @@ async function sendCustomOrder() {
         document.getElementById('customType').value = '';
         document.getElementById('customIdea').value = '';
         document.getElementById('customReference').value = '';
+        selectedYarn.clear();
+        renderYarnPalette();
         consent.checked = false;
         status.className = 'custom-order-status is-success';
         status.innerHTML = '<strong>Заявка отправлена!</strong> Мы получили вашу идею и скоро свяжемся с вами, чтобы обсудить детали, стоимость и сроки.';
