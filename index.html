@@ -1009,6 +1009,16 @@ body.theme-dark .detail-count { background: rgba(48,39,34,.9); color: #f1e5dc; }
 }
 
 
+/* BASIC ANTI-SPAM: visually hidden honeypot fields */
+.anti-spam-field {
+    position: absolute !important;
+    left: -10000px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
 /* REFINED CHECKOUT */
 #cart.checkout-section {
     padding: 82px 8% 96px;
@@ -1934,6 +1944,7 @@ body, button, input, textarea, select {
                 <div><h3>Расскажите о своей идее</h3><p>Мы свяжемся с вами и обсудим детали</p></div>
             </div>
             <div class="custom-order-fields">
+                <div class="anti-spam-field" aria-hidden="true"><label>Не заполняйте это поле<input id="customWebsite" name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
                 <label class="custom-order-field">Ваше имя
                     <input id="customName" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
                 </label>
@@ -2034,6 +2045,7 @@ body, button, input, textarea, select {
                 <div><h3>Данные для связи</h3><p>Чтобы мы могли подтвердить заказ</p></div>
             </div>
             <div class="checkout-fields">
+                <div class="anti-spam-field" aria-hidden="true"><label>Не заполняйте это поле<input id="orderWebsite" name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
                 <label class="checkout-field">Ваше имя
                     <input id="customer" placeholder="Как к вам обращаться" autocomplete="name" required>
                 </label>
@@ -2147,6 +2159,13 @@ body, button, input, textarea, select {
 <!-- JAVASCRIPT -->
 <script>
 let cart = [];
+const formPageOpenedAt = Date.now();
+
+function isSpamSubmission(honeypotId) {
+    const honeypot = document.getElementById(honeypotId);
+    // Honeypot catches basic bots; the short-time check catches instant scripted submits.
+    return Boolean(honeypot && honeypot.value.trim()) || Date.now() - formPageOpenedAt < 1800;
+}
 
 (function setupThemeSwitcher() {
     const button = document.getElementById('themeToggle');
@@ -2250,6 +2269,8 @@ function goToCheckout() {
     document.getElementById('cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 async function order() {
+    if (isSpamSubmission("orderWebsite")) return;
+
     if (!cart.length) {
         alert('Добавьте товары в корзину');
         return;
@@ -2341,6 +2362,8 @@ async function order() {
     }
 }
 async function sendCustomOrder() {
+    if (isSpamSubmission("customWebsite")) return;
+
     const name = document.getElementById('customName').value.trim();
     const contact = document.getElementById('customContact').value.trim();
     const type = document.getElementById('customType').value;
