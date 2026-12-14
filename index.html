@@ -1723,23 +1723,6 @@ body, button, input, textarea, select {
     font-family: 'Manrope', sans-serif;
 }
 
-/* YARN IMAGE SIZE FIX: enlarge the actual image box and crop its transparent margins */
-.yarn-color-photo { position: relative !important; }
-.yarn-color-option[data-color-id="64"] .yarn-color-photo img {
-    position: absolute !important; left: 50% !important; top: 50% !important;
-    width: 112% !important; height: 112% !important; max-width: none !important;
-    transform: translate(-50%, -50%) !important;
-}
-.yarn-color-option[data-color-id="76"] .yarn-color-photo img {
-    position: absolute !important; left: 50% !important; top: 50% !important;
-    width: 235% !important; height: 235% !important; max-width: none !important;
-    transform: translate(-50%, -50%) !important;
-}
-.yarn-color-option[data-color-id="79"] .yarn-color-photo img {
-    position: absolute !important; left: 50% !important; top: 50% !important;
-    width: 185% !important; height: 185% !important; max-width: none !important;
-    transform: translate(-50%, -50%) !important;
-}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2546,7 +2529,7 @@ function renderYarnPalette() {
  const q=(document.getElementById('yarnColorSearch').value||'').trim().toLowerCase();
  const category=yarnCategories.find(c=>c.name===activeYarnCategory)||yarnCategories[0];
  const shown=yarnPalette.filter(c=>category.test(c)&&c.name.toLowerCase().includes(q));
- grid.innerHTML=shown.length?shown.map(c=>'<button type="button" class="yarn-color-option '+(selectedYarn.has(c.id)?'is-selected':'')+'" data-color-id="'+c.id+'" aria-pressed="'+selectedYarn.has(c.id)+'"><span class="yarn-color-photo"><img src="'+c.image+'" alt="Пряжа: '+c.name+'" loading="lazy" decoding="async"></span><span class="yarn-color-name">'+c.name+'</span></button>').join(''):'<div class="yarn-picker-empty">Ничего не найдено. Попробуйте другой запрос.</div>';
+ grid.innerHTML=shown.length?shown.map(c=>{const scale={64:1.12,76:2.35,79:1.85}[c.id];const photoStyle=scale?' style="position:relative;overflow:hidden"':'';const imageStyle=scale?' style="position:absolute;left:50%;top:50%;width:'+Math.round(scale*100)+'%;height:'+Math.round(scale*100)+'%;max-width:none;transform:translate(-50%,-50%)"':'';return '<button type="button" class="yarn-color-option '+(selectedYarn.has(c.id)?'is-selected':'')+'" data-color-id="'+c.id+'" aria-pressed="'+selectedYarn.has(c.id)+'"><span class="yarn-color-photo"'+photoStyle+'><img src="'+c.image+'" alt="Пряжа: '+c.name+'" loading="lazy" decoding="async"'+imageStyle+'></span><span class="yarn-color-name">'+c.name+'</span></button>';}).join(''):'<div class="yarn-picker-empty">Ничего не найдено. Попробуйте другой запрос.</div>';
  document.getElementById('yarnColorCount').textContent=selectedYarn.size+' выбрано';
  document.getElementById('yarnSelected').innerHTML=Array.from(selectedYarn.values()).map(c=>'<span class="yarn-selected-chip">'+c.name+' <button type="button" data-remove-color="'+c.id+'" aria-label="Убрать '+c.name+'">×</button></span>').join('');
 }
